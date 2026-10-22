@@ -38,7 +38,7 @@
 
 
 <h1>Tabito 旅行达人 · 隐私政策</h1>
-<p class="meta">最后更新：2026-09-23 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起）</p>
+<p class="meta">最后更新：2026-10-22 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起，第 2.7 节自 1.6.1 起）</p>
 <p class="lang"><a href="#en">English</a> · <a href="#hant">繁體中文</a> · <a href="#ja">日本語</a> · <a href="#ko">한국어</a></p>
 
 <p class="lead">你在这个 App 里做的绝大多数事情，<strong>数据不出你的设备</strong>。
@@ -48,10 +48,11 @@
 
 <table>
   <tr><th>内容</th><th>存在哪儿</th></tr>
-  <tr><td>行程、清单、去过的地方、账目、伴手礼计划</td><td rowspan="4">你设备上系统的「应用程序支持」目录，会跟随你自己的 iCloud 备份</td></tr>
+  <tr><td>行程、清单、去过的地方、账目、伴手礼计划</td><td rowspan="5">你设备上系统的「应用程序支持」目录，会跟随你自己的 iCloud 备份</td></tr>
   <tr><td>你拍的照片、你丢进来的截图</td></tr>
   <tr><td>拍摄位置与朝向（机位）</td></tr>
   <tr><td>私人笔记</td></tr>
+  <tr><td>AI 记住的偏好（「我的 → AI 记住的偏好」里能看、能改、能删）</td></tr>
   <tr><td>界面语言选择、问路看板的常用句排序</td><td>系统偏好设置</td></tr>
   <tr><td>下载的语音讲解（自 1.6 起）</td><td>「应用程序支持」目录，<strong>不进 iCloud 备份</strong> —— 随时能重新下载，不占你的备份空间</td></tr>
 </table>
@@ -80,16 +81,32 @@
 
 <table>
   <tr><th>什么</th><th>什么时候发</th><th>我们存不存</th></tr>
-  <tr><td><strong>你在首页输入的话</strong>，连同 AI 记住的偏好摘要（几天、几个人、最小年龄、想去哪个地区）</td>
-      <td>你按下发送、让 AI 帮你排行程时</td>
+  <tr><td><strong>你在首页输入的话</strong>，连同 AI 记住的偏好（几天、几个人、最小年龄、节奏、预算、饮食和行动方便程度、交通和住宿偏好、想看的作品和想去的地区）</td>
+      <td>你按下发送、让 AI 帮你排行程时（登录用积分；没登录每台设备能免费试 3 次，见 2.7）</td>
       <td><strong>不存</strong>。对话历史由你的设备保管，每次请求由设备带上来</td></tr>
   <tr><td><strong>一张截图</strong></td>
       <td>你按下「认一下这是哪儿」时</td>
-      <td><strong>不存</strong>。识别完就丢，我们只记下这次调用花了多少 token、多少钱、多少毫秒</td></tr>
+      <td><strong>不存</strong>。识别完就丢</td></tr>
+  <tr><td><strong>那份行程</strong>：每天去哪些地方、日期、到达和离开的时间</td>
+      <td>你按「讲讲这份行程」时</td>
+      <td><strong>不存</strong></td></tr>
+  <tr><td><strong>你问的问题</strong>，连同那处圣地的资料</td>
+      <td>你在圣地页按「问一句」时</td>
+      <td><strong>不存</strong></td></tr>
+  <tr><td><strong>你想怎么改</strong>，连同当前行程每天的地点</td>
+      <td>你按「改计划」时</td>
+      <td><strong>不存</strong></td></tr>
   <tr><td><strong>你填的车费</strong>：金额、哪一段、IC 卡还是单程票</td>
       <td>你主动填写时</td>
       <td><strong>存，而且公开</strong> —— 这个功能的意义就是给别人看。见下面 2.4</td></tr>
 </table>
+
+<p>前五样经我们的服务器转给第三方大模型服务商处理（见第三节）。<strong>内容我们不存</strong>，
+每次调用只记一行元数据：哪个功能、哪个模型、用了多少 token、花了多少钱、多少毫秒、成功没有、
+两位国家码，登录了还有你的账号 —— <strong>留 180 天</strong>。</p>
+<p>为了网络重试时不重复扣分，每次请求还会留一个<strong>请求指纹</strong>，跟着那一笔积分记录
+（或试用记录）一起保存。它由请求内容算出，再加上一把只存在服务器配置里的密钥 ——
+所以从它<strong>推不回你说了什么</strong>，只能判断两次请求是不是同一次。</p>
 
 <h3>2.3　你有账号之后，服务器上会有这些</h3>
 
@@ -97,12 +114,16 @@
   <tr><th>数据</th><th>为什么必须有</th></tr>
   <tr><td>Apple 给的账号标识（Sign in with Apple 的 subject）</td>
       <td>积分和购买记录要挂在某个东西上。<strong>我们拿不到你的真实姓名和邮箱</strong> —— 除非你自己选择共享，而我们没有要</td></tr>
-  <tr><td>一个设备指纹（由 Apple 的 DeviceCheck 派生出的哈希，<strong>不是设备序列号</strong>）</td>
-      <td>保证「一台设备只领一次注册赠送」。不加这一条的话，注册无数个 Apple ID 各领一份</td></tr>
+  <tr><td><strong>不在我们这里：</strong>「这台设备领过注册赠送没有」—— 由 Apple 的 DeviceCheck 记着</td>
+      <td>保证「一台设备只领一次注册赠送」，不然注册无数个 Apple ID 就能各领一份。
+          App 生成一个一次性的设备凭证，经我们的服务器交给 Apple 查询、标记；
+          Apple 替我们记的只是一个是/否。<strong>我们拿不到设备编号，也不存这个凭证</strong></td></tr>
   <tr><td>购买记录：交易号、商品、金额、货币、地区、时间</td>
       <td>内购入账和退款争议。<strong>我们看不到你的卡号和账单地址</strong>，那些一样都不经过我们</td></tr>
   <tr><td>积分账本：哪个账号在什么时候用了哪个功能、扣了多少分</td>
       <td>你问「我的分怎么少了」时我们要答得上来。它同时也是一份使用记录，我们据此看哪个功能被用得多</td></tr>
+  <tr><td>AI 调用记录：见 2.2 表下面那一行元数据</td>
+      <td>算清每个功能真实的成本、排查故障。<strong>留 180 天</strong>，到期自动删除</td></tr>
   <tr><td>一个两位国家码（例如 <code>CN</code>、<code>JP</code>），由请求来源推得</td>
       <td>按地区分摊模型成本，以及判断某个模型供应商在某个地区通不通。<strong>我们不记录你的 IP</strong></td></tr>
 </table>
@@ -176,6 +197,8 @@
 排到一半退了？看到价格就走了？这些事<strong>全都发生在登录之前</strong>。
 只记已登录用户的话，等于把最想弄明白的那一段人为删掉。</p>
 
+<p>这些记录<strong>留 180 天</strong>，到期自动删除。</p>
+
 <p><strong>这一条没有开关。</strong>我们没有给它做一个「关闭统计」的按钮，
 理由照实说：它记的不是你，是这个 App 哪里做得不好，而且它记的东西里
 没有一样能指向你本人。如果你不接受这一点，可以不使用这个 App ——
@@ -193,18 +216,46 @@
   <li>讲解是免费的，不需要登录，不扣积分。</li>
 </ul>
 
+<h3>2.7　没登录也能试 3 次 AI 排行程（自 1.6.1 起）</h3>
+<p>没登录时，首页那句话也能交给 AI 读，<strong>每台设备 3 次</strong>（AI 反问你的那几轮不算）。
+发给 AI 的内容和登录时一样，见 2.2。为了做到「每台设备 3 次」，多了这几样：</p>
+<ul>
+  <li>App 第一次用时生成一个<strong>随机的试用编号</strong>，存在这台设备的钥匙串里。
+      我们的服务器<strong>只存它的哈希</strong>，以及还剩几次、用了几次、两位国家码、开通和最后一次使用的时间。
+      没有账号，没有设备编号，没有你说的话。</li>
+  <li>App 还会生成一个一次性的 <strong>DeviceCheck 凭证</strong>，经我们的服务器交给 Apple，
+      请 Apple 在这台设备上记一个「试过了」—— 这样删掉 App 重装也不会再送 3 次。
+      这个凭证我们不存；Apple 记的只是一个是/否。</li>
+  <li>这条试用记录在<strong>最后一次使用 90 天后</strong>自动删除。</li>
+</ul>
+
+<h3>2.8　存多久</h3>
+<table>
+  <tr><th>数据</th><th>存多久</th></tr>
+  <tr><td>你说的话、截图、行程内容（用 AI 时发出去的那些）</td><td><strong>不存</strong></td></tr>
+  <tr><td>AI 调用记录（2.2）</td><td>180 天</td></tr>
+  <tr><td>使用统计（2.5）</td><td>180 天</td></tr>
+  <tr><td>免登录试用记录（2.7）</td><td>最后一次使用后 90 天</td></tr>
+  <tr><td>账号标识（2.3）</td><td>到你注销为止 —— 注销时抹掉，见第五节</td></tr>
+  <tr><td>积分账本、购买记录（含请求指纹）</td><td>长期 —— 对账、退款争议和税务都要用</td></tr>
+  <tr><td>你填的车费（2.4）</td><td>长期，公开</td></tr>
+  <tr><td>退款欠账的哈希（第五节）</td><td>到结清为止</td></tr>
+</table>
+<p>到期的由服务器每天自动删除；哪天没删成，我们的后台会报警。</p>
+
 <h2>三、AI 功能把数据发给谁</h2>
 
-<p>两个 AI 功能 ——「照片认景」和「AI 排行程」—— 需要把内容交给
+<p>五个 AI 功能 ——「AI 排行程」「照片认景」「讲讲这份行程」「问一句」「改计划」—— 需要把内容交给
 <strong>第三方大模型服务商</strong>处理。当前使用的是
 <strong>火山引擎方舟（字节跳动）</strong>，其服务器位于<strong>中国大陆</strong>。</p>
 
-<p>发过去的是：认景时那一张截图；排行程时你输入的文字和偏好摘要。
-<strong>不含你的账号标识、设备指纹、位置坐标或购买记录。</strong></p>
+<p>发过去的就是 2.2 表里那五样：排行程时你输入的文字和偏好；认景时那一张截图；
+讲解、改计划时那份行程；问一句时你的问题和那处圣地的资料。
+<strong>不含你的账号标识、设备编号、位置坐标或购买记录。</strong></p>
 
-<p><strong>我们自己不留存这些内容</strong>（我们只记 token 数、成本、延迟）。
+<p><strong>我们自己不留存这些内容</strong>（只记 2.2 里那一行元数据）。
 但内容到了供应商那一端如何处理、留存多久，适用<strong>他们</strong>的政策，
-不适用这一份。<strong>如果你不希望任何内容离开设备，就不要使用这两个功能</strong> ——
+不适用这一份。<strong>如果你不希望任何内容离开设备，就不要使用这些 AI 功能</strong> ——
 行程规划、票价精算、「这张券划不划算」、问路看板、对账
 <strong>全部离线可用，而且永远免费</strong>，不需要账号。
 （但请注意：<strong>「你用过这些功能」这件事本身仍然会被记下来</strong>，
@@ -217,6 +268,8 @@
       —— 第 2.5 节那份使用统计是我们自己写的，数据只进我们自己的库，
       不经过任何第三方</li>
   <li><strong>不出售、不共享</strong>你的数据给任何第三方做营销</li>
+  <li><strong>不保存你的 IP</strong>。我们的服务器跑在 Cloudflare 上，和访问任何网站一样，
+      传输过程中它会看到你的 IP；我们没有开启会把 IP 存下来的访问日志或调用日志</li>
   <li><strong>不上传你拍的照片和你丢进清单的截图</strong> —— 动画截图受著作权保护，我们不分发、不展示给其他用户。唯一的例外是你自己按下「认一下这是哪儿」的那一张</li>
 </ul>
 
@@ -265,6 +318,15 @@
 <p>我们改动这份政策时会更新本页顶部的「最后更新」日期，并在 App 内说明。
 <strong>如果将来我们要把数据用于这里没写过的目的，我们会先更新这份政策，而不是先做了再补文件。</strong></p>
 
+<p class="meta">2026-10-22 这一版的改动：
+① 第三节和 2.2 以前只写了两个 AI 功能，其实是五个 ——「讲讲这份行程」「问一句」「改计划」
+也把内容发给大模型服务商，<strong>这三样一直没写进来</strong>。这一版补上，并写清每次调用我们记下的那一行元数据；
+② 新加 2.7：自 1.6.1 起没登录也能试 3 次 AI 排行程，写明为此存了什么；
+③ 新加 2.8：每类数据存多久。<strong>在这之前我们一样都没删过</strong>，从这一版起 AI 调用记录和使用统计留 180 天、
+试用记录 90 天，到期自动删除；
+④ 2.3 以前说我们存了一个由 DeviceCheck 派生的设备指纹 —— 自 2026 年 8 月起就没存了，那一行是旧的，这一版改成实际做法；
+⑤ 关掉了服务器的调用日志：它会把 IP 存几天，和「不记录 IP」那句话对不上。</p>
+
 <p class="meta">2026-09-23 这一版的改动：加了 2.6 —— <strong>自 1.6 起，圣地的语音讲解从我们的服务器下载</strong>。
 写明下载请求里不带你是谁、我们不记下载日志、讲解音频不进 iCloud 备份；
 第 2.5 节的事件从 18 个变成 19 个（多了「放了一段讲解」）；定位的用途多了一条「到了圣地附近提示」。</p>
@@ -295,13 +357,18 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 <p>你在這個 App 裡做的絕大多數事情，<strong>資料不出你的裝置</strong>：行程、清單、帳目、
 照片、機位和筆記全部只寫在你自己的裝置上。</p>
 <p>出裝置的有這些：由系統發起、直連 Apple 的<strong>地圖與天氣</strong>（需要座標才能回答，
-我們不經手）；你按下發送時<strong>首頁輸入的文字與偏好摘要</strong>；你按下「認一下這是哪兒」時的
-<strong>那一張截圖</strong>。後兩者會交給第三方大模型服務商（火山引擎方舟，伺服器位於<strong>中國大陸</strong>）處理，
-<strong>我們自己不留存</strong>，但供應商那一端適用他們的政策。不想讓任何內容離開裝置，
-就不要使用這兩個功能 —— 行程規劃、票價精算、問路看板、對帳全部離線可用且永久免費。</p>
-<p>你有帳號之後，伺服器上有：Apple 給的帳號識別、一個由 DeviceCheck 派生的裝置指紋
-（用於「一台裝置只領一次註冊贈送」）、購買記錄、積分帳本、一個兩位國家碼
-（<strong>不記錄 IP</strong>）。我們看不到你的卡號與帳單地址。</p>
+我們不經手）；以及你用五個 AI 功能時，那一次需要的內容：排行程時<strong>首頁輸入的文字與 AI 記住的偏好</strong>；
+「認一下這是哪兒」時<strong>那一張截圖</strong>；「講講這份行程」時<strong>行程的地點、日期和時間</strong>；
+「問一句」時<strong>你的問題和那處聖地的資料</strong>；「改計畫」時<strong>你想怎麼改和目前的行程</strong>。
+這些經我們的伺服器交給第三方大模型服務商（火山引擎方舟，伺服器位於<strong>中國大陸</strong>）處理。
+<strong>內容我們不留存</strong>：每次呼叫只記功能、模型、用量、成本、耗時、成功與否和國碼（登入了還有帳號），<strong>留 180 天</strong>；
+為了重試時不重複扣積分，還會留一個加了金鑰的請求指紋，從它推不回你說的話。供應商那一端適用他們的政策。
+不想讓任何內容離開裝置，就不要使用 AI 功能 —— 行程規劃、票價精算、問路看板、對帳全部離線可用且永久免費。</p>
+<p>你有帳號之後，伺服器上有：Apple 給的帳號識別、購買記錄、積分帳本、一個兩位國碼。
+「這台裝置領過註冊贈送沒有」<strong>由 Apple 記著，不在我們這裡</strong>：App 產生一個一次性的 DeviceCheck 憑證，
+經我們的伺服器交給 Apple，Apple 替我們記一個是或否 —— <strong>我們拿不到裝置編號，也不存這個憑證</strong>。
+<strong>不記錄 IP</strong>（伺服器跑在 Cloudflare 上，傳輸時它會看到 IP，我們沒有開啟會存下 IP 的日誌）。
+我們看不到你的卡號與帳單地址。</p>
 <p><strong>你填的車費是公開的</strong> —— 只有金額、哪一段、IC 或單程票，沒有你的身份。</p>
 <p>App 內可註銷帳號：帳號識別被抹除、工作階段失效、<strong>剩餘積分作廢</strong>。
 購買與積分流水、以及你填過的車費會留下 —— 那上面沒有你的身份。</p>
@@ -327,30 +394,48 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 AI 的回答、你的行程內容、照片、IP 或姓名。技術上這些標記只允許字母、數字與
 <code>. _ : -</code>，最長 32 位，中文與空白在結構上就無法通過。
 <strong>未登入也會送</strong> &mdash; 我們想知道人是在哪一步離開的，而那幾乎都發生在登入之前。
-這一條沒有開關。</p>
+這些記錄<strong>留 180 天</strong>。這一條沒有開關。</p>
 
 <p><strong>自 1.6 起</strong>，聖地的語音講解從 <code>audio.linkos.cc</code> 下載到裝置上：
 下載請求裡<strong>沒有帳號、沒有安裝識別碼</strong>；存放與分發用的是 Cloudflare，傳輸時會看到你的 IP，
 但<strong>我們沒有開啟存取紀錄，不記錄誰下載了哪一段</strong>。講解音訊不進 iCloud 備份。
 你播放了哪一處的講解，會以一個事件（<code>narration_play</code>，只帶聖地編號與語言）進入上面那份使用統計。</p>
 
+<p><strong>自 1.6.1 起</strong>，沒登入也能讓 AI 在首頁幫你排行程，<strong>每台裝置 3 次</strong>（AI 反問你的那幾輪不算），
+送出去的內容和上面一樣。為了「每台裝置 3 次」：App 第一次用時產生一個<strong>隨機的試用編號</strong>，存在這台裝置的鑰匙圈裡；
+伺服器<strong>只存它的雜湊</strong>，以及還剩幾次、用了幾次、兩位國碼、開通和最後一次使用的時間 —— 沒有帳號、沒有裝置編號、沒有你說的話。
+App 還會把一個一次性的 DeviceCheck 憑證經我們的伺服器交給 Apple，請 Apple 在這台裝置上記一個「試過了」，刪掉重裝也不會再送；
+這個憑證我們不存。試用記錄在<strong>最後一次使用 90 天後</strong>自動刪除。</p>
+
+<p><strong>存多久：</strong>你用 AI 時送出的內容 —— 不存；AI 呼叫紀錄、使用統計 —— 180 天；免登入試用記錄 —— 最後一次使用後 90 天；
+帳號識別 —— 到你註銷為止；積分帳本與購買記錄（含請求指紋）—— 長期，對帳、退款爭議和稅務都要用；你填的車費 —— 長期，公開；
+退款欠帳的雜湊 —— 到結清為止。到期的由伺服器每天自動刪除。</p>
+
 <h2 id="en">English</h2>
 <p>Almost everything you do in this app <strong>stays on your device</strong>: itineraries, lists,
 expenses, photos, camera spots and notes are written only to your own device.</p>
 <p>What leaves it: <strong>Apple Maps and Apple Weather</strong>, system-initiated and going straight
-to Apple (each needs coordinates to answer; we never handle or retain that data); the
-<strong>text you type on the home screen</strong> plus the preference summary the AI remembers, when you
-send it; and <strong>the one screenshot</strong> you send with "Identify this place". The last two are
-processed by a third-party model provider (<strong>Volcengine Ark, ByteDance</strong>), whose servers are located in <strong>mainland China</strong>.
-<strong>We do not store them</strong> — we record only token counts, cost and latency — but once the
-content reaches the provider, their policy governs, not ours. If you would rather nothing left your
-device, don't use those two features: trip planning, exact fares, the "don't buy it" verdict, the
-ask-for-help board and reconciliation are <strong>all offline and free forever</strong>, no account needed.</p>
+to Apple (each needs coordinates to answer; we never handle or retain that data); and, only when you
+use one of the five AI features, what that request needs: <strong>the text you type on the home screen</strong>
+plus what the AI remembers (trip planning); <strong>the one screenshot</strong> you send with "Identify this place";
+<strong>the itinerary's places, dates and times</strong> ("Explain this itinerary"); <strong>your question plus that
+spot's details</strong> ("Ask about this place"); and <strong>the change you ask for plus the current itinerary</strong>
+("Replan"). These go through our server to a third-party model provider (<strong>Volcengine Ark, ByteDance</strong>),
+whose servers are located in <strong>mainland China</strong>. <strong>We do not store the content</strong>: per request
+we record only the feature, model, token counts, cost, latency, success, a two-letter country code and, if you are
+signed in, your account — <strong>kept for 180 days</strong>. To avoid charging twice on a retry we also keep a
+request fingerprint, computed from the content with a key that exists only in our server's configuration, so it
+cannot be turned back into what you said. Once the content reaches the provider, their policy governs, not ours.
+If you would rather nothing left your device, don't use the AI features: trip planning, exact fares, the
+"don't buy it" verdict, the ask-for-help board and reconciliation are <strong>all offline and free forever</strong>,
+no account needed.</p>
 <p>Once you have an account, the server holds: the Sign in with Apple subject (we do not receive your
-real name or email), a device fingerprint derived from Apple's DeviceCheck (so one device claims the
-signup bonus once — <strong>not a serial number</strong>), purchase records, the credit ledger, and a
-two-letter country code. <strong>We do not log your IP address</strong>, and we never see your card or
-billing address.</p>
+real name or email), purchase records, the credit ledger, and a two-letter country code. Whether a device
+has already claimed the sign-up bonus is <strong>kept by Apple, not us</strong>: the app creates a one-time
+DeviceCheck token that our server passes to Apple, and Apple stores a yes/no for us — <strong>we never receive a
+device identifier and do not store the token</strong>. <strong>We do not log your IP address</strong> (our server
+runs on Cloudflare, which sees it in transit like any website; we have no logging turned on that would store it),
+and we never see your card or billing address.</p>
 <p><strong>Fares you submit are public</strong> — an amount, a leg, and IC-or-ticket. Nothing that
 points to you.</p>
 <p>You can delete your account in the app: the account identifier is erased, sessions are revoked and
@@ -388,7 +473,7 @@ AI, the AI's answer, your itinerary, your photos, your IP or your name. Technica
 contain only letters, digits and <code>. _ : -</code>, up to 32 characters &mdash; Chinese, spaces
 and punctuation structurally cannot get through. <strong>It is sent even when you are not signed
 in</strong>: we want to know where people drop off, and that almost always happens before sign-in.
-There is no switch for this.</p>
+These records are <strong>kept for 180 days</strong>. There is no switch for this.</p>
 
 <p><strong>From 1.6</strong> the audio guides for each spot are downloaded from <code>audio.linkos.cc</code>.
 The download request carries <strong>no account and no install identifier</strong>. The files are stored and
@@ -397,23 +482,40 @@ logging turned on and do not record who downloaded what</strong>. Audio guides a
 backup. Playing a guide is recorded as one of the events above (<code>narration_play</code>, with only the
 spot ID and language).</p>
 
+<p><strong>From 1.6.1</strong>, without signing in you can let the AI plan from the home screen
+<strong>3 times per device</strong> (the AI's follow-up questions don't count); what is sent is the same as above.
+To limit it to one device, the app creates a <strong>random trial ID</strong> kept in this device's keychain; our
+server stores <strong>only its hash</strong>, the tries left and used, a two-letter country code, and when it started
+and was last used — no account, no device identifier, nothing you said. The app also passes a one-time DeviceCheck
+token through our server to Apple, which records a yes/no "already tried" for this device, so reinstalling does not
+reset it; we don't store the token. The trial record is deleted <strong>90 days after its last use</strong>.</p>
+
+<p><strong>How long we keep things:</strong> content you send to the AI — not at all; AI request records and usage
+statistics — 180 days; free-trial records — 90 days after last use; your account identifier — until you delete your
+account; the credit ledger and purchase records (including request fingerprints) — long-term, for reconciliation,
+refund disputes and tax; fares you submit — long-term, public; a refund-debt hash — until it is settled. Expired data
+is deleted automatically every day.</p>
+
 <h2 id="ja">日本語</h2>
 <p>このアプリで行うことのほとんどは、<strong>データが端末から出ません</strong>。
 旅程・リスト・家計簿・写真・撮影ポイント・メモはすべてお使いの端末にのみ保存されます。</p>
 <p>端末を出るのは次のものです：システムが発行し Apple に直接つながる
 <strong>Apple マップと Apple 天気</strong>（回答に座標が必要で、当社は経由も保存もしません）、
-送信時に<strong>ホーム画面へ入力した文章</strong>と AI が覚えている嗜好の要約、
-そして「この場所を判定」で送る<strong>スクリーンショット 1 枚</strong>。
-後の 2 つは第三者のモデル事業者（<strong>火山引擎方舟／ByteDance</strong>、サーバーは<strong>中国本土</strong>にあります）が処理します。
-<strong>当社は保存しません</strong>（記録するのはトークン数・コスト・レイテンシのみ）が、
-事業者側での取り扱いには当社ではなく<strong>先方</strong>のポリシーが適用されます。
-何も端末から出したくない場合はこの 2 つの機能を使わないでください ——
+そして 5 つの AI 機能を使ったときに、その 1 回に必要な内容です：旅程作成では<strong>ホーム画面へ入力した文章</strong>と AI が覚えていること、
+「この場所を判定」では<strong>スクリーンショット 1 枚</strong>、「この行程を解説」では<strong>行程の場所・日付・時刻</strong>、
+「この場所について聞く」では<strong>あなたの質問とその聖地の情報</strong>、「予定を変える」では<strong>変えたい内容と今の行程</strong>。
+これらは当社のサーバーを経由して第三者のモデル事業者（<strong>火山引擎方舟／ByteDance</strong>、サーバーは<strong>中国本土</strong>にあります）が処理します。
+<strong>内容は保存しません</strong>。呼び出しごとに記録するのは機能・モデル・トークン数・コスト・所要時間・成否・国コード（サインイン中はアカウントも）だけで、
+<strong>180 日間</strong>保存します。再試行で二重に差し引かないよう、当社サーバーの設定にしかない鍵を使ったリクエスト指紋も残しますが、
+そこから入力内容を復元することはできません。事業者側での取り扱いには当社ではなく<strong>先方</strong>のポリシーが適用されます。
+何も端末から出したくない場合は AI 機能を使わないでください ——
 旅程作成・運賃の精算・「買わないでください」の判定・道たずねボード・精算は
 <strong>すべてオフラインで動き、ずっと無料</strong>、アカウントも不要です。</p>
 <p>アカウント作成後、サーバーには次が保存されます：Sign in with Apple の識別子
-（<strong>氏名やメールアドレスは受け取っていません</strong>）、Apple の DeviceCheck から導出した
-端末フィンガープリント（初回特典を 1 台につき 1 回にするため。<strong>シリアル番号ではありません</strong>）、
-購入履歴、ポイント台帳、2 文字の国コード。<strong>IP アドレスは記録しません</strong>。
+（<strong>氏名やメールアドレスは受け取っていません</strong>）、購入履歴、ポイント台帳、2 文字の国コード。
+端末が登録特典を受け取ったかどうかは<strong>当社ではなく Apple が記録しています</strong>：アプリが一度きりの DeviceCheck トークンを作り、
+当社サーバー経由で Apple に渡すと、Apple が「はい／いいえ」を記録します。<strong>当社は端末の識別子を受け取らず、トークンも保存しません</strong>。
+<strong>IP アドレスは記録しません</strong>（サーバーは Cloudflare 上にあり、通信の途中で IP は見えますが、IP を保存するログは有効にしていません）。
 カード番号や請求先住所を当社が見ることはありません。</p>
 <p><strong>入力いただいた運賃は公開されます</strong> —— 金額・区間・IC か切符か、それだけです。</p>
 <p>アプリ内でアカウントを削除できます：識別子は消去され、セッションは失効し、
@@ -445,7 +547,7 @@ Apple から返金を受けると、使った分の費用は当社がすでに�
 AI の回答、旅程、写真、IP、氏名は<strong>送りません</strong>。技術的にもこれらの値は
 英数字と <code>. _ : -</code> のみ・最大 32 文字に制限されており、日本語や空白は構造上
 通りません。<strong>ログインしていなくても送ります</strong> &mdash; 離脱がどこで起きるかを
-知りたいからで、それはほぼログイン前に起きます。この項目にオフの設定はありません。</p>
+知りたいからで、それはほぼログイン前に起きます。記録は <strong>180 日間</strong>保存します。この項目にオフの設定はありません。</p>
 
 <p><strong>1.6 以降</strong>、聖地の音声ガイドは <code>audio.linkos.cc</code> から端末にダウンロードします。
 ダウンロードのリクエストには<strong>アカウントもインストール識別子も含みません</strong>。保存と配信には
@@ -454,23 +556,37 @@ Cloudflare を使っており、一般のウェブサイトと同じく通信中
 音声ガイドは iCloud バックアップの対象外です。ガイドを再生したことは、上記のイベントの一つ
 （<code>narration_play</code>、聖地 ID と言語のみ）として記録されます。</p>
 
+<p><strong>1.6.1 以降</strong>、サインインしなくてもホーム画面から AI に旅程を作ってもらえます（<strong>1 台につき 3 回</strong>、
+AI からの聞き返しは数えません）。送る内容は上と同じです。1 台に限るため、アプリは初回に<strong>ランダムな試用 ID</strong> を作り、
+この端末のキーチェーンに保存します。サーバーに残すのは<strong>そのハッシュだけ</strong>と、残り回数・使用回数・2 文字の国コード・
+開始日時と最終利用日時です —— アカウントも端末の識別子も、あなたの言葉もありません。あわせて一度きりの DeviceCheck トークンを
+当社サーバー経由で Apple に渡し、この端末に「試用済み」を記録してもらうので、再インストールしても回数は戻りません。トークンは保存しません。
+試用の記録は<strong>最後に使ってから 90 日後</strong>に自動で削除します。</p>
+
+<p><strong>保存期間：</strong>AI に送った内容 —— 保存しません。AI 呼び出しの記録・利用状況の記録 —— 180 日。試用の記録 —— 最後の利用から 90 日。
+アカウント識別子 —— アカウントを削除するまで。ポイント台帳と購入記録（リクエスト指紋を含む）—— 経理照合・返金対応・税務のため長期。
+入力いただいた運賃 —— 長期・公開。返金による負債のハッシュ —— 清算されるまで。期限が来たものはサーバーが毎日自動で削除します。</p>
+
 <h2 id="ko">한국어</h2>
 <p>이 앱에서 하는 일의 대부분은 <strong>데이터가 기기를 벗어나지 않습니다</strong>.
 일정·목록·가계부·사진·촬영 포인트·메모는 모두 사용자의 기기에만 저장됩니다.</p>
 <p>기기를 벗어나는 것: 시스템이 실행하고 Apple에 직접 연결되는
 <strong>Apple 지도와 Apple 날씨</strong>(응답에 좌표가 필요하며 저희는 경유하거나 보관하지 않습니다),
-전송할 때 <strong>홈 화면에 입력한 문장</strong>과 AI가 기억하는 선호 요약,
-그리고 '여기가 어딘지 확인'으로 보내는 <strong>스크린샷 한 장</strong>입니다.
-뒤의 두 가지는 제3자 모델 사업자(<strong>Volcengine Ark, ByteDance</strong>, 서버는 <strong>중국 본토</strong>에 있습니다)가 처리합니다.
-<strong>저희는 저장하지 않습니다</strong>(토큰 수·비용·지연 시간만 기록). 다만 내용이 사업자에게
-도달한 뒤의 처리에는 저희가 아니라 <strong>그쪽</strong>의 정책이 적용됩니다.
-아무것도 기기 밖으로 내보내고 싶지 않다면 이 두 기능을 쓰지 마세요 ——
+그리고 다섯 가지 AI 기능을 쓸 때 그 한 번에 필요한 내용입니다: 일정 작성에서는 <strong>홈 화면에 입력한 문장</strong>과 AI가 기억하는 것,
+'여기가 어딘지 확인'에서는 <strong>스크린샷 한 장</strong>, '이 일정 설명 듣기'에서는 <strong>일정의 장소·날짜·시간</strong>,
+'이곳에 대해 묻기'에서는 <strong>질문과 그 성지의 정보</strong>, '일정 변경'에서는 <strong>바꾸고 싶은 내용과 현재 일정</strong>.
+이것들은 저희 서버를 거쳐 제3자 모델 사업자(<strong>Volcengine Ark, ByteDance</strong>, 서버는 <strong>중국 본토</strong>에 있습니다)가 처리합니다.
+<strong>내용은 저장하지 않습니다</strong>. 호출마다 기능·모델·토큰 수·비용·소요 시간·성공 여부·국가 코드(로그인했다면 계정도)만 기록하며
+<strong>180일 동안</strong> 보관합니다. 재시도 때 이중 차감을 막기 위해 저희 서버 설정에만 있는 키로 만든 요청 지문도 남기지만,
+그것으로 입력한 말을 되살릴 수는 없습니다. 내용이 사업자에게 도달한 뒤의 처리에는 저희가 아니라 <strong>그쪽</strong>의 정책이 적용됩니다.
+아무것도 기기 밖으로 내보내고 싶지 않다면 AI 기능을 쓰지 마세요 ——
 일정 작성·정확한 교통비·'사지 마세요' 판단·길묻기 보드·정산은
 <strong>모두 오프라인으로 동작하고 계속 무료</strong>이며 계정도 필요 없습니다.</p>
 <p>계정을 만든 뒤 서버에 저장되는 것: Sign in with Apple 식별자
-(<strong>실명과 이메일은 받지 않습니다</strong>), Apple DeviceCheck에서 파생한 기기 지문
-(가입 보너스를 기기당 한 번으로 제한하기 위한 것이며 <strong>일련번호가 아닙니다</strong>),
-구매 기록, 크레딧 원장, 두 자리 국가 코드. <strong>IP 주소는 기록하지 않습니다.</strong>
+(<strong>실명과 이메일은 받지 않습니다</strong>), 구매 기록, 크레딧 원장, 두 자리 국가 코드.
+기기가 가입 보너스를 받았는지는 <strong>저희가 아니라 Apple이 기록합니다</strong>: 앱이 한 번만 쓰는 DeviceCheck 토큰을 만들어
+저희 서버를 거쳐 Apple에 넘기면, Apple이 '예/아니요'를 기록합니다. <strong>저희는 기기 식별자를 받지 않고 토큰도 저장하지 않습니다.</strong>
+<strong>IP 주소는 기록하지 않습니다</strong>(서버는 Cloudflare에서 돌아가며 전송 중에는 IP가 보이지만, IP를 저장하는 로그는 켜 두지 않았습니다).
 카드 번호나 청구지 주소는 저희가 볼 수 없습니다.</p>
 <p><strong>입력하신 교통비는 공개됩니다</strong> —— 금액, 구간, IC인지 승차권인지. 그뿐입니다.</p>
 <p>앱에서 계정을 삭제할 수 있습니다: 식별자는 지워지고 세션은 무효화되며
@@ -504,7 +620,7 @@ AI의 답변, 일정 내용, 사진, IP, 이름은 <strong>보내지 않습니�
 값들은 영문자·숫자와 <code>. _ : -</code>만, 최대 32자로 제한되어 있어 한글이나 공백은
 구조적으로 통과할 수 없습니다. <strong>로그인하지 않아도 보냅니다</strong> &mdash; 사람들이
 어느 단계에서 떠나는지 알고 싶은데, 그건 거의 로그인 전에 일어나기 때문입니다.
-이 항목에는 끄는 설정이 없습니다.</p>
+기록은 <strong>180일 동안</strong> 보관합니다. 이 항목에는 끄는 설정이 없습니다.</p>
 
 <p><strong>1.6부터</strong> 성지 음성 해설은 <code>audio.linkos.cc</code>에서 기기로 내려받습니다.
 다운로드 요청에는 <strong>계정도 설치 식별자도 들어 있지 않습니다</strong>. 파일 보관과 전송에는
@@ -512,6 +628,16 @@ Cloudflare를 쓰며, 여느 웹사이트와 마찬가지로 전송 중에 IP �
 <strong>저희는 접근 로그를 켜 두지 않았고, 누가 어떤 해설을 내려받았는지 기록하지 않습니다</strong>.
 음성 해설은 iCloud 백업에 포함되지 않습니다. 해설을 재생한 것은 위 이벤트 중 하나
 (<code>narration_play</code>, 성지 ID와 언어만)로 기록됩니다.</p>
+
+<p><strong>1.6.1부터</strong> 로그인하지 않아도 홈 화면에서 AI에게 일정을 짜 달라고 할 수 있습니다(<strong>기기당 3번</strong>,
+AI가 되묻는 횟수는 세지 않습니다). 보내는 내용은 위와 같습니다. 기기당 한 번으로 제한하기 위해 앱은 처음 쓸 때 <strong>임의의 체험 ID</strong>를 만들어
+이 기기의 키체인에 보관합니다. 서버에는 <strong>그 해시만</strong>, 그리고 남은 횟수·쓴 횟수·두 자리 국가 코드·시작 시각과 마지막 사용 시각을 남깁니다 ——
+계정도 기기 식별자도, 입력한 말도 없습니다. 또 한 번만 쓰는 DeviceCheck 토큰을 저희 서버를 거쳐 Apple에 넘겨 이 기기에 '써 봄'을 기록하므로,
+다시 설치해도 횟수가 돌아오지 않습니다. 토큰은 저장하지 않습니다. 체험 기록은 <strong>마지막 사용 후 90일</strong>이 지나면 자동으로 삭제됩니다.</p>
+
+<p><strong>보관 기간:</strong> AI에 보낸 내용 —— 저장하지 않음. AI 호출 기록·사용 통계 —— 180일. 체험 기록 —— 마지막 사용 후 90일.
+계정 식별자 —— 계정을 삭제할 때까지. 크레딧 원장과 구매 기록(요청 지문 포함) —— 정산·환불 분쟁·세무를 위해 장기 보관.
+입력하신 교통비 —— 장기, 공개. 환불로 생긴 부채의 해시 —— 정산될 때까지. 기간이 지난 것은 서버가 매일 자동으로 삭제합니다.</p>
 
 <footer>
   <p><strong>北京灵可司文化科技有限公司</strong><br>
