@@ -38,7 +38,7 @@
 
 
 <h1>Tabito 旅行达人 · 隐私政策</h1>
-<p class="meta">最后更新：2026-10-22 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起，第 2.7 节自 1.6.1 起）</p>
+<p class="meta">最后更新：2026-12-21 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起，第 2.7 节自 1.6.1 起，第 2.9 至 2.11 节自 1.8 起）</p>
 <p class="lang"><a href="#en">English</a> · <a href="#hant">繁體中文</a> · <a href="#ja">日本語</a> · <a href="#ko">한국어</a></p>
 
 <p class="lead">你在这个 App 里做的绝大多数事情，<strong>数据不出你的设备</strong>。
@@ -125,7 +125,7 @@
   <tr><td>AI 调用记录：见 2.2 表下面那一行元数据</td>
       <td>算清每个功能真实的成本、排查故障。<strong>留 180 天</strong>，到期自动删除</td></tr>
   <tr><td>一个两位国家码（例如 <code>CN</code>、<code>JP</code>），由请求来源推得</td>
-      <td>按地区分摊模型成本，以及判断某个模型供应商在某个地区通不通。<strong>我们不记录你的 IP</strong></td></tr>
+      <td>按地区分摊模型成本，以及判断某个模型供应商在某个地区通不通。<strong>模型调用记录不含 IP</strong>。杭州服务的访问日志见第 2.9 节</td></tr>
 </table>
 
 <h3>2.3b　你申请退款时，我们会告诉 Apple 你用掉了多少</h3>
@@ -243,6 +243,29 @@
 </table>
 <p>到期的由服务器每天自动删除；哪天没删成，我们的后台会报警。</p>
 
+<h3>2.9　中国大陆的转发服务器</h3>
+<p>如果你<strong>人在中国大陆、而且是从中国区 App Store 下载的</strong>（按手机的时区和 Apple 账号所在的商店地区判断），
+App 发给我们后台的请求会先到我们在阿里云杭州的一台转发服务器，再转到 Cloudflare 上的后台。其他地区的普通请求不经过它。主动发起的手机号登录或应用完整性验证也会连接杭州，见第 2.10 和 2.11 节。</p>
+<ul>
+  <li><strong>为什么要有它</strong>：为改善中国大陆的连接稳定性，普通请求可先通过杭州转发。</li>
+  <li><strong>它记什么</strong>：每个请求一行访问日志 —— 时间、你的 IP、请求的接口路径（不含参数）、状态码、字节数、耗时。
+      <strong>约保存 6 个月</strong>，之后按日志轮转计划删除。</li>
+  <li><strong>它不记什么</strong>：请求和回应的内容（你说的话、你的截图、AI 的回答）、登录凭证、设备编号。
+      转发时也不把你的 IP 另外告诉后台。</li>
+  <li>普通请求无法转发时，App 可能会直连账号和 AI 服务。手机号和短信验证码不走这条回退路径。</li>
+</ul>
+
+<h3>2.10　可选的手机号登录</h3>
+<p>中国大陆 App Store 的用户在功能开放后，可以选择使用 +86 手机号登录或注册。已有 Apple 账号的用户可先用 Apple 登录，再验证原账号和手机号进行绑定。不同账号的积分和订阅不会自动合并。你也可以继续只用 Apple 登录。</p>
+<p>只有在你同意短信验证并主动请求验证码后，手机才会向杭州的认证服务发送手机号。杭州服务调用<a href="https://help.aliyun.com/zh/pnvs/user-guide/sms-authentication-service" rel="noopener">阿里云号码认证服务</a>发送和核对验证码。验证码有效期为 5 分钟。我们的认证服务不会在本地数据库保存明文手机号和验证码，也不会将这两项转发给境外账号服务或 AI 模型。</p>
+<p>为限制滥发和重复验证，杭州认证服务会使用手机号、独立的随机安装标识、来源 IP 和必要的会话信息生成摘要，并记录请求用途、时间和验证状态。频率限制按最近 24 小时计算，旧记录在后续请求时清理。访问日志的保留方式见第 2.9 节。</p>
+<p>境外账号服务通过带密钥的手机号摘要关联账号、核对会话和恢复权益。这项标识可关联同一账号。注销时解除绑定，已发生的账务处理适用第五节。</p>
+
+<h3>2.11　应用完整性验证和 AI 授权</h3>
+<p>自 1.8 起，第一次使用文字 AI 功能前，App 会先征求同意。你随时可以在「我的 → 数据与隐私 → 隐私政策」撤回授权。照片按每次上传单独确认。拒绝后仍可在设备上规划行程。</p>
+<p>使用中国大陆转发服务或主动点击「验证此 App」时，App 可向 Apple 请求 App Attest 完整性证明。杭州验证服务核对证明和签名，用于识别异常调用。它保存本次安装的验证公钥、标识、签名计数和最近使用时间，连续 90 天未使用会在下次清理时删除。重新安装会产生新的密钥。这些数据不用于广告追踪。</p>
+<p>验证服务在杭州本机核对需要验证的 AI 请求，使用请求路径、操作标识和内容摘要验证签名。它不保存这些请求的正文、照片或登录凭证。验证结果按日汇总，保留约 30 天。访问日志的字段和保存期限见第 2.9 节。</p>
+
 <h2>三、AI 功能把数据发给谁</h2>
 
 <p>五个 AI 功能 ——「AI 排行程」「照片认景」「讲讲这份行程」「问一句」「改计划」—— 需要把内容交给
@@ -268,8 +291,7 @@
       —— 第 2.5 节那份使用统计是我们自己写的，数据只进我们自己的库，
       不经过任何第三方</li>
   <li><strong>不出售、不共享</strong>你的数据给任何第三方做营销</li>
-  <li><strong>不保存你的 IP</strong>。我们的服务器跑在 Cloudflare 上，和访问任何网站一样，
-      传输过程中它会看到你的 IP；我们没有开启会把 IP 存下来的访问日志或调用日志</li>
+  <li>Cloudflare 后台不保存 IP。第 2.9 至 2.11 节涉及的杭州服务会在访问日志中保留 IP 约 6 个月</li>
   <li><strong>不上传你拍的照片和你丢进清单的截图</strong> —— 动画截图受著作权保护，我们不分发、不展示给其他用户。唯一的例外是你自己按下「认一下这是哪儿」的那一张</li>
 </ul>
 
@@ -318,6 +340,7 @@
 <p>我们改动这份政策时会更新本页顶部的「最后更新」日期，并在 App 内说明。
 <strong>如果将来我们要把数据用于这里没写过的目的，我们会先更新这份政策，而不是先做了再补文件。</strong></p>
 
+<p class="meta">2026-12-21 更新了中国大陆转发、应用完整性验证、可选手机号登录和 AI 授权说明。</p>
 <p class="meta">2026-10-22 这一版的改动：
 ① 第三节和 2.2 以前只写了两个 AI 功能，其实是五个 ——「讲讲这份行程」「问一句」「改计划」
 也把内容发给大模型服务商，<strong>这三样一直没写进来</strong>。这一版补上，并写清每次调用我们记下的那一行元数据；
@@ -354,6 +377,9 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 这一版把它改对了。</p>
 
 <h2 id="hant">繁體中文</h2>
+<p><strong>1.8 起的 AI 與驗證功能</strong>　文字 AI 首次使用前會請你同意將相關資料傳給中國大陸的火山引擎方舟，可在「我的」的隱私政策中撤回。每張照片分別確認。你仍可離線規劃行程。</p>
+<p>中國大陸商店及當地時區的請求優先經杭州轉發，必要時直接連線。手動驗證 App 也會連到杭州。Apple App Attest 的驗證公鑰、識別碼、簽章計數和最後使用時間會在 90 天無活動後清除，核驗時不保存請求內容。杭州服務存取紀錄包含時間、IP、路徑、狀態、大小和耗時，約保留 6 個月。</p>
+<p>若中國大陸商店開放選用 +86 登入，手機號與驗證碼會由杭州服務及阿里雲核驗。境外帳號服務用帶密鑰的摘要連結帳號，註銷時解除關聯。防濫發使用號碼、安裝識別碼和 IP 的摘要，以 24 小時計算。</p>
 <p>你在這個 App 裡做的絕大多數事情，<strong>資料不出你的裝置</strong>：行程、清單、帳目、
 照片、機位和筆記全部只寫在你自己的裝置上。</p>
 <p>出裝置的有這些：由系統發起、直連 Apple 的<strong>地圖與天氣</strong>（需要座標才能回答，
@@ -367,7 +393,7 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 <p>你有帳號之後，伺服器上有：Apple 給的帳號識別、購買記錄、積分帳本、一個兩位國碼。
 「這台裝置領過註冊贈送沒有」<strong>由 Apple 記著，不在我們這裡</strong>：App 產生一個一次性的 DeviceCheck 憑證，
 經我們的伺服器交給 Apple，Apple 替我們記一個是或否 —— <strong>我們拿不到裝置編號，也不存這個憑證</strong>。
-<strong>不記錄 IP</strong>（伺服器跑在 Cloudflare 上，傳輸時它會看到 IP，我們沒有開啟會存下 IP 的日誌）。
+<strong>Cloudflare 後端不記錄 IP，杭州服務的存取紀錄另見本節開頭</strong>（伺服器跑在 Cloudflare 上，傳輸時它會看到 IP，我們沒有開啟會存下 IP 的日誌）。
 我們看不到你的卡號與帳單地址。</p>
 <p><strong>你填的車費是公開的</strong> —— 只有金額、哪一段、IC 或單程票，沒有你的身份。</p>
 <p>App 內可註銷帳號：帳號識別被抹除、工作階段失效、<strong>剩餘積分作廢</strong>。
@@ -412,6 +438,9 @@ App 還會把一個一次性的 DeviceCheck 憑證經我們的伺服器交給 Ap
 退款欠帳的雜湊 —— 到結清為止。到期的由伺服器每天自動刪除。</p>
 
 <h2 id="en">English</h2>
+<p><strong>From 1.8</strong> we ask before sending text to Volcengine Ark in mainland China. You can withdraw consent under Me → Privacy Policy. Each photo needs separate confirmation. Offline planning remains available.</p>
+<p>When both your App Store region and time zone are in mainland China, requests use a Hangzhou relay with direct fallback. Manually verifying the app also contacts Hangzhou. To prevent abuse, the server checks Apple App Attest proofs and request signatures. It retains the installation’s public key, key ID, counter and last use until cleanup after 90 days of inactivity. The verifier does not retain the request body. Hangzhou services keep access logs with time, IP address, path, status, size and duration for about six months.</p>
+<p>If optional +86 sign-in is enabled in the mainland China store, the Hangzhou service and Alibaba Cloud verify your phone number and code. The overseas account service links a keyed digest to your account until account deletion. SMS rate limits use keyed digests of the number, installation ID and IP address over a 24-hour period.</p>
 <p>Almost everything you do in this app <strong>stays on your device</strong>: itineraries, lists,
 expenses, photos, camera spots and notes are written only to your own device.</p>
 <p>What leaves it: <strong>Apple Maps and Apple Weather</strong>, system-initiated and going straight
@@ -433,9 +462,7 @@ no account needed.</p>
 real name or email), purchase records, the credit ledger, and a two-letter country code. Whether a device
 has already claimed the sign-up bonus is <strong>kept by Apple, not us</strong>: the app creates a one-time
 DeviceCheck token that our server passes to Apple, and Apple stores a yes/no for us — <strong>we never receive a
-device identifier and do not store the token</strong>. <strong>We do not log your IP address</strong> (our server
-runs on Cloudflare, which sees it in transit like any website; we have no logging turned on that would store it),
-and we never see your card or billing address.</p>
+device identifier and do not store the token</strong>. <strong>Our Cloudflare backend does not log your IP address. The Hangzhou access log is described above.</strong> Cloudflare sees IP addresses in transit. We never see your card or billing address.</p>
 <p><strong>Fares you submit are public</strong> — an amount, a leg, and IC-or-ticket. Nothing that
 points to you.</p>
 <p>You can delete your account in the app: the account identifier is erased, sessions are revoked and
@@ -497,6 +524,9 @@ refund disputes and tax; fares you submit — long-term, public; a refund-debt h
 is deleted automatically every day.</p>
 
 <h2 id="ja">日本語</h2>
+<p><strong>1.8 以降</strong>、中国本土の Volcengine Ark にテキストを送る前に同意を求めます。マイページのプライバシーポリシーで撤回できます。画像は毎回確認します。端末での旅程作成は引き続き利用できます。</p>
+<p>ストアと時間帯がともに中国本土の場合、原則として杭州を経由し、接続できないときは直接通信します。手動検証でも杭州に接続します。Apple App Attest の公開鍵、鍵 ID、署名カウンターと最終利用時刻は 90 日間利用がないと削除されます。検証時に本文は保存しません。杭州では日時、IP、パス、応答状況、サイズ、所要時間のログを約 6 か月保存します。</p>
+<p>中国本土のストアで任意の +86 ログインを提供する場合、杭州と Alibaba Cloud が番号とコードを確認します。国外のアカウントサービスでは鍵付きハッシュを退会まで紐付けます。不正送信防止には番号、インストール ID、IP の鍵付きハッシュを 24 時間単位で使用します。</p>
 <p>このアプリで行うことのほとんどは、<strong>データが端末から出ません</strong>。
 旅程・リスト・家計簿・写真・撮影ポイント・メモはすべてお使いの端末にのみ保存されます。</p>
 <p>端末を出るのは次のものです：システムが発行し Apple に直接つながる
@@ -515,7 +545,7 @@ is deleted automatically every day.</p>
 （<strong>氏名やメールアドレスは受け取っていません</strong>）、購入履歴、ポイント台帳、2 文字の国コード。
 端末が登録特典を受け取ったかどうかは<strong>当社ではなく Apple が記録しています</strong>：アプリが一度きりの DeviceCheck トークンを作り、
 当社サーバー経由で Apple に渡すと、Apple が「はい／いいえ」を記録します。<strong>当社は端末の識別子を受け取らず、トークンも保存しません</strong>。
-<strong>IP アドレスは記録しません</strong>（サーバーは Cloudflare 上にあり、通信の途中で IP は見えますが、IP を保存するログは有効にしていません）。
+<strong>Cloudflare 側では IP アドレスを記録しません。杭州での記録については本節の冒頭をご覧ください</strong>（サーバーは Cloudflare 上にあり、通信の途中で IP は見えますが、IP を保存するログは有効にしていません）。
 カード番号や請求先住所を当社が見ることはありません。</p>
 <p><strong>入力いただいた運賃は公開されます</strong> —— 金額・区間・IC か切符か、それだけです。</p>
 <p>アプリ内でアカウントを削除できます：識別子は消去され、セッションは失効し、
@@ -568,6 +598,9 @@ AI からの聞き返しは数えません）。送る内容は上と同じで�
 入力いただいた運賃 —— 長期・公開。返金による負債のハッシュ —— 清算されるまで。期限が来たものはサーバーが毎日自動で削除します。</p>
 
 <h2 id="ko">한국어</h2>
+<p><strong>1.8부터</strong> 중국 본토의 Volcengine Ark에 텍스트를 보내기 전에 동의를 받습니다. 내 정보의 개인정보 처리방침에서 철회할 수 있습니다. 사진은 건별로 확인합니다. 기기 내 일정 계획은 계속 이용할 수 있습니다.</p>
+<p>스토어와 시간대가 모두 중국 본토이면 항저우를 경유하고 필요 시 직접 연결합니다. 수동 앱 확인도 항저우에 연결합니다. Apple App Attest 공개 키, 키 ID, 서명 카운터, 마지막 사용 시각은 90일간 사용하지 않으면 삭제합니다. 검증 시 본문을 저장하지 않습니다. 항저우는 접속 시간, IP, 경로, 상태, 크기, 소요 시간을 약 6개월간 보관합니다.</p>
+<p>중국 본토 스토어에 선택적 +86 로그인이 열리면 항저우와 Alibaba Cloud에서 번호와 코드를 확인합니다. 해외 계정 서비스는 키 기반 해시를 계정 삭제 시까지 연결합니다. 발송 제한에 번호, 설치 ID, IP의 키 기반 해시를 24시간 단위로 사용합니다.</p>
 <p>이 앱에서 하는 일의 대부분은 <strong>데이터가 기기를 벗어나지 않습니다</strong>.
 일정·목록·가계부·사진·촬영 포인트·메모는 모두 사용자의 기기에만 저장됩니다.</p>
 <p>기기를 벗어나는 것: 시스템이 실행하고 Apple에 직접 연결되는
@@ -586,7 +619,7 @@ AI からの聞き返しは数えません）。送る内容は上と同じで�
 (<strong>실명과 이메일은 받지 않습니다</strong>), 구매 기록, 크레딧 원장, 두 자리 국가 코드.
 기기가 가입 보너스를 받았는지는 <strong>저희가 아니라 Apple이 기록합니다</strong>: 앱이 한 번만 쓰는 DeviceCheck 토큰을 만들어
 저희 서버를 거쳐 Apple에 넘기면, Apple이 '예/아니요'를 기록합니다. <strong>저희는 기기 식별자를 받지 않고 토큰도 저장하지 않습니다.</strong>
-<strong>IP 주소는 기록하지 않습니다</strong>(서버는 Cloudflare에서 돌아가며 전송 중에는 IP가 보이지만, IP를 저장하는 로그는 켜 두지 않았습니다).
+<strong>Cloudflare 백엔드는 IP 주소를 기록하지 않습니다. 항저우 접속 기록은 이 절의 첫 부분을 참조하세요.</strong>(서버는 Cloudflare에서 돌아가며 전송 중에는 IP가 보이지만, IP를 저장하는 로그는 켜 두지 않았습니다).
 카드 번호나 청구지 주소는 저희가 볼 수 없습니다.</p>
 <p><strong>입력하신 교통비는 공개됩니다</strong> —— 금액, 구간, IC인지 승차권인지. 그뿐입니다.</p>
 <p>앱에서 계정을 삭제할 수 있습니다: 식별자는 지워지고 세션은 무효화되며
