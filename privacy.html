@@ -38,11 +38,10 @@
 
 
 <h1>Tabito 旅行达人 · 隐私政策</h1>
-<p class="meta">最后更新：2026-12-21 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起，第 2.7 节自 1.6.1 起，第 2.9 至 2.11 节自 1.8 起）</p>
+<p class="meta">最后更新：2026-12-22 · 适用版本：1.0 起（第 2.5 节自 1.3 起，第 2.6 节自 1.6 起，第 2.7 节自 1.6.1 起，第 2.9 至 2.11 节自 1.8 起）</p>
 <p class="lang"><a href="#en">English</a> · <a href="#hant">繁體中文</a> · <a href="#ja">日本語</a> · <a href="#ko">한국어</a></p>
 
-<p class="lead">你在这个 App 里做的绝大多数事情，<strong>数据不出你的设备</strong>。
-出设备的只有你主动开口的那几处，下面逐条列出来 —— 包括发去哪儿、我们存不存、存多久。</p>
+<p class="lead">行程、照片和笔记保存在你的设备上。使用联网功能时，App 会根据功能需要处理相关信息。这里说明具体用途、服务提供方、保存期限和可选设置。</p>
 
 <h2>一、只在你设备上的东西</h2>
 
@@ -125,7 +124,7 @@
   <tr><td>AI 调用记录：见 2.2 表下面那一行元数据</td>
       <td>算清每个功能真实的成本、排查故障。<strong>留 180 天</strong>，到期自动删除</td></tr>
   <tr><td>一个两位国家码（例如 <code>CN</code>、<code>JP</code>），由请求来源推得</td>
-      <td>按地区分摊模型成本，以及判断某个模型供应商在某个地区通不通。<strong>模型调用记录不含 IP</strong>。杭州服务的访问日志见第 2.9 节</td></tr>
+      <td>按地区分摊模型成本，以及判断某个模型供应商在某个地区通不通。<strong>模型调用记录不含 IP</strong>。境内服务的访问日志见第 2.9 节</td></tr>
 </table>
 
 <h3>2.3b　你申请退款时，我们会告诉 Apple 你用掉了多少</h3>
@@ -160,49 +159,15 @@
 上面没有你的名字、头像或任何能指向你的东西 —— 只有一个数字、一段行程、IC 还是单程票。
 它<strong>不会进我们那个交通费合计</strong>，那一栏只放我们自己算得出来的。</p>
 
-<h3>2.5　不登录也会发的：你用了哪个功能（自 1.3 起）</h3>
-
-<p>从 1.3 版开始，App 会把<strong>「你用了哪个功能、结果如何」</strong>发给我们。
-<strong>不登录也会发</strong> —— 这一条是故意的，下面说为什么。</p>
-
-<p><strong>会发的，就是下面这些，没有别的：</strong></p>
-<table>
-  <tr><th>什么</th><th>例子</th></tr>
-  <tr><td>一个事件名（共 19 个，写死在代码里，服务器只认这 19 个）</td>
-      <td><code>打开了 App</code>、<code>开始排行程</code>、<code>看到了付费墙</code>、
-          <code>取消了登录</code>、<code>AI 出了结果</code></td></tr>
-  <tr><td>几个<strong>枚举型标记</strong></td>
-      <td>哪个功能（<code>identify_spot</code>）、成功还是失败、用了多少毫秒、
-          在哪一屏报的什么错（<code>signin</code> / <code>network</code>）</td></tr>
-  <tr><td>一个<strong>安装标识</strong>：装一次生成的随机串</td>
-      <td>卸载即失效，<strong>不是广告标识符</strong>，不跨 App，别的 App 读不到</td></tr>
-  <tr><td>App 版本号、一个两位国家码</td>
-      <td><code>1.3</code>、<code>CN</code></td></tr>
-</table>
-
-<p><strong>不会发的：</strong></p>
+<h3>2.5　使用统计</h3>
+<p><strong>从 1.8.2 起，使用统计默认关闭，包括从早期版本升级的情况。</strong>你可以在「我的 → 数据与隐私 → 隐私政策 → 分享使用统计」随时开启或关闭。不分享也可以正常使用各项功能。</p>
+<p>开启后，即使未登录，App 也会向旅行达人发送以下信息，用来了解功能使用情况、改善体验和排查故障。</p>
 <ul>
-  <li><strong>你打的字、你问 AI 的话、AI 给你的回答</strong></li>
-  <li><strong>你的行程内容、清单、账目、照片、笔记</strong></li>
-  <li>你的 IP 地址、设备序列号、姓名、邮箱</li>
+  <li>使用的功能、浏览的页面和景点、播放的讲解编号与语言、操作时间、结果、耗时和错误类型。</li>
+  <li>随机生成的安装和会话标识、App 版本及国家或地区代码。统计不使用广告标识符。从 1.8.2 起，统计请求不附带账号登录凭证。</li>
 </ul>
-
-<p>这不只是承诺。技术上，这些标记<strong>只允许是字母、数字和
-<code>. _ : -</code>，最长 32 位</strong>；服务器对不符合的整批拒收。
-也就是说中文、空格、标点<strong>结构性地无法通过这条路</strong> ——
-就算哪天有人写错代码想把你的提问塞进来，它也进不来。</p>
-
-<p><strong>为什么不登录也要发。</strong>我们想知道的是
-<strong>人在哪一步走掉了</strong>：下载了没打开？打开了没排行程？
-排到一半退了？看到价格就走了？这些事<strong>全都发生在登录之前</strong>。
-只记已登录用户的话，等于把最想弄明白的那一段人为删掉。</p>
-
-<p>这些记录<strong>留 180 天</strong>，到期自动删除。</p>
-
-<p><strong>这一条没有开关。</strong>我们没有给它做一个「关闭统计」的按钮，
-理由照实说：它记的不是你，是这个 App 哪里做得不好，而且它记的东西里
-没有一样能指向你本人。如果你不接受这一点，可以不使用这个 App ——
-这比给你一个开关然后指望你不去动它更诚实。</p>
+<p>统计内容不包含你输入的文字、AI 对话、行程内容、照片、账目或笔记。统计记录保留 180 天。关闭后停止收集并删除本机尚未发送的统计。再次开启时会生成新的随机标识。已经送达的记录按原期限清理。访问日志、安全验证、积分和购买记录按各自的用途和期限处理。</p>
+<p>1.3 至 1.8.1 版本会自动收集上述统计，未登录时也会收集，登录后可与账号关联。旧版没有单独的统计开关。升级到 1.8.2 后，不会补送旧版尚未发出的统计。</p>
 
 <h3>2.6　语音讲解：从我们的服务器下载（自 1.6 起）</h3>
 <p>圣地的语音讲解是预先录好的音频，你点「听讲解」时从 <code>audio.linkos.cc</code> 下载到设备上。</p>
@@ -211,8 +176,7 @@
       App 用一个单独的、不存 cookie 的连接去下载。</li>
   <li>文件存放和分发用的是 Cloudflare。和访问任何网站一样，传输过程中它会看到你的 IP；
       <strong>我们没有开启访问日志，不记录谁下载了哪一条。</strong></li>
-  <li>你<strong>放</strong>了哪一处的讲解，会作为第 2.5 节里的一个事件（<code>narration_play</code>，
-      只带圣地编号和讲解语言）进使用统计 —— 我们据此决定下一批先给哪些圣地补讲解。</li>
+  <li>播放记录按第 2.5 节处理。自 1.8.2 起，仅开启使用统计时才会上报播放的景点编号和讲解语言。</li>
   <li>讲解是免费的，不需要登录，不扣积分。</li>
 </ul>
 
@@ -243,28 +207,21 @@
 </table>
 <p>到期的由服务器每天自动删除；哪天没删成，我们的后台会报警。</p>
 
-<h3>2.9　中国大陆的转发服务器</h3>
-<p>如果你<strong>人在中国大陆、而且是从中国区 App Store 下载的</strong>（按手机的时区和 Apple 账号所在的商店地区判断），
-App 发给我们后台的请求会先到我们在阿里云杭州的一台转发服务器，再转到 Cloudflare 上的后台。其他地区的普通请求不经过它。主动发起的手机号登录或应用完整性验证也会连接杭州，见第 2.10 和 2.11 节。</p>
-<ul>
-  <li><strong>为什么要有它</strong>：为改善中国大陆的连接稳定性，普通请求可先通过杭州转发。</li>
-  <li><strong>它记什么</strong>：每个请求一行访问日志 —— 时间、你的 IP、请求的接口路径（不含参数）、状态码、字节数、耗时。
-      <strong>约保存 6 个月</strong>，之后按日志轮转计划删除。</li>
-  <li><strong>它不记什么</strong>：请求和回应的内容（你说的话、你的截图、AI 的回答）、登录凭证、设备编号。
-      转发时也不把你的 IP 另外告诉后台。</li>
-  <li>普通请求无法转发时，App 可能会直连账号和 AI 服务。手机号和短信验证码不走这条回退路径。</li>
-</ul>
+<h3>2.9　使用中国大陆服务时</h3>
+<p>阿里云提供中国大陆的云服务器，旅行达人负责运行应用服务。当 App Store 地区和手机时区都在中国大陆时，为改善连接稳定性，一般请求先到境内服务器，再由我们部署在 Cloudflare 的后台处理。部分数据会在境外处理。账号和积分数据由位于爱尔兰的 Supabase 项目保存。</p>
+<p>连接失败时，部分请求可能直接连接后台。其他地区通常直接连接后台。手机号和短信验证码不会通过备用连接发送到境外。短信验证和应用安全验证的处理方式见第 2.10 和 2.11 节。</p>
+<p>境内服务器访问日志保留约 6 个月，记录时间、IP 地址、请求路径（不含参数）、状态码、传输量和耗时。日志不含请求或响应正文、登录凭证和设备编号。</p>
 
 <h3>2.10　可选的手机号登录</h3>
 <p>中国大陆 App Store 的用户在功能开放后，可以选择使用 +86 手机号登录或注册。已有 Apple 账号的用户可先用 Apple 登录，再验证原账号和手机号进行绑定。不同账号的积分和订阅不会自动合并。你也可以继续只用 Apple 登录。</p>
-<p>只有在你同意短信验证并主动请求验证码后，手机才会向杭州的认证服务发送手机号。杭州服务调用<a href="https://help.aliyun.com/zh/pnvs/user-guide/sms-authentication-service" rel="noopener">阿里云号码认证服务</a>发送和核对验证码。验证码有效期为 5 分钟。我们的认证服务不会在本地数据库保存明文手机号和验证码，也不会将这两项转发给境外账号服务或 AI 模型。</p>
-<p>为限制滥发和重复验证，杭州认证服务会使用手机号、独立的随机安装标识、来源 IP 和必要的会话信息生成摘要，并记录请求用途、时间和验证状态。频率限制按最近 24 小时计算，旧记录在后续请求时清理。访问日志的保留方式见第 2.9 节。</p>
+<p>只有在你同意短信验证并主动请求验证码后，手机才会向旅行达人的境内认证服务发送手机号。该服务调用<a href="https://help.aliyun.com/zh/pnvs/user-guide/sms-authentication-service" rel="noopener">阿里云号码认证服务</a>发送和核对验证码。验证码有效期为 5 分钟。我们的认证服务不会在本地数据库保存明文手机号和验证码，也不会将这两项发送给境外账号服务或 AI 模型。</p>
+<p>为限制滥发和重复验证，境内认证服务会使用手机号、独立的随机安装标识、来源 IP 和必要的会话信息生成摘要，并记录请求用途、时间和验证状态。频率限制按最近 24 小时计算，旧记录在后续请求时清理。访问日志的保留方式见第 2.9 节。</p>
 <p>境外账号服务通过带密钥的手机号摘要关联账号、核对会话和恢复权益。这项标识可关联同一账号。注销时解除绑定，已发生的账务处理适用第五节。</p>
 
 <h3>2.11　应用完整性验证和 AI 授权</h3>
 <p>自 1.8 起，第一次使用文字 AI 功能前，App 会先征求同意。你随时可以在「我的 → 数据与隐私 → 隐私政策」撤回授权。照片按每次上传单独确认。拒绝后仍可在设备上规划行程。</p>
-<p>使用中国大陆转发服务或主动点击「验证此 App」时，App 可向 Apple 请求 App Attest 完整性证明。杭州验证服务核对证明和签名，用于识别异常调用。它保存本次安装的验证公钥、标识、签名计数和最近使用时间，连续 90 天未使用会在下次清理时删除。重新安装会产生新的密钥。这些数据不用于广告追踪。</p>
-<p>验证服务在杭州本机核对需要验证的 AI 请求，使用请求路径、操作标识和内容摘要验证签名。它不保存这些请求的正文、照片或登录凭证。验证结果按日汇总，保留约 30 天。访问日志的字段和保存期限见第 2.9 节。</p>
+<p>使用中国大陆服务时，旅行达人会借助 Apple 的 App Attest 安全验证识别异常请求。验证自动进行，不消耗积分。1.8 和 1.8.1 也支持用户手动验证。从 1.8.2 起，不再显示手动验证按钮。我们在阿里云提供的中国大陆云服务器上核对 Apple 的验证信息，保存本次安装的公钥、标识、签名计数及最后使用时间。连续 90 天未使用后，在下次清理时删除。重新安装会生成新的密钥。这些数据不用于广告追踪。</p>
+<p>验证服务在境内服务器上核对需要验证的 AI 请求，使用请求路径、操作标识和内容摘要验证签名。它不保存这些请求的正文、照片或登录凭证。验证结果按日汇总，保留约 30 天。访问日志的字段和保存期限见第 2.9 节。</p>
 
 <h2>三、AI 功能把数据发给谁</h2>
 
@@ -281,8 +238,7 @@ App 发给我们后台的请求会先到我们在阿里云杭州的一台转发�
 不适用这一份。<strong>如果你不希望任何内容离开设备，就不要使用这些 AI 功能</strong> ——
 行程规划、票价精算、「这张券划不划算」、问路看板、对账
 <strong>全部离线可用，而且永远免费</strong>，不需要账号。
-（但请注意：<strong>「你用过这些功能」这件事本身仍然会被记下来</strong>，
-见第 2.5 节 —— 内容不发，用没用发。）</p>
+功能使用统计的范围和设置见第 2.5 节。</p>
 
 <h2>四、我们不做的事</h2>
 <ul>
@@ -291,7 +247,7 @@ App 发给我们后台的请求会先到我们在阿里云杭州的一台转发�
       —— 第 2.5 节那份使用统计是我们自己写的，数据只进我们自己的库，
       不经过任何第三方</li>
   <li><strong>不出售、不共享</strong>你的数据给任何第三方做营销</li>
-  <li>Cloudflare 后台不保存 IP。第 2.9 至 2.11 节涉及的杭州服务会在访问日志中保留 IP 约 6 个月</li>
+  <li>Cloudflare 后台不保存 IP。第 2.9 至 2.11 节涉及的境内服务会在访问日志中保留 IP 约 6 个月</li>
   <li><strong>不上传你拍的照片和你丢进清单的截图</strong> —— 动画截图受著作权保护，我们不分发、不展示给其他用户。唯一的例外是你自己按下「认一下这是哪儿」的那一张</li>
 </ul>
 
@@ -340,12 +296,13 @@ App 发给我们后台的请求会先到我们在阿里云杭州的一台转发�
 <p>我们改动这份政策时会更新本页顶部的「最后更新」日期，并在 App 内说明。
 <strong>如果将来我们要把数据用于这里没写过的目的，我们会先更新这份政策，而不是先做了再补文件。</strong></p>
 
-<p class="meta">2026-12-21 更新了中国大陆转发、应用完整性验证、可选手机号登录和 AI 授权说明。</p>
+<p class="meta">2026-12-22 补充了 1.8.2 的统计开关、安全验证和数据处理说明。旧版的行为按各节所列版本区分。</p>
+<p class="meta">2026-12-21 更新了中国大陆服务、应用完整性验证、可选手机号登录和 AI 授权说明。</p>
 <p class="meta">2026-10-22 这一版的改动：
 ① 第三节和 2.2 以前只写了两个 AI 功能，其实是五个 ——「讲讲这份行程」「问一句」「改计划」
 也把内容发给大模型服务商，<strong>这三样一直没写进来</strong>。这一版补上，并写清每次调用我们记下的那一行元数据；
 ② 新加 2.7：自 1.6.1 起没登录也能试 3 次 AI 排行程，写明为此存了什么；
-③ 新加 2.8：每类数据存多久。<strong>在这之前我们一样都没删过</strong>，从这一版起 AI 调用记录和使用统计留 180 天、
+③ 新加 2.8：每类数据存多久。<strong>此前未设置自动清理期限</strong>，从这一版起 AI 调用记录和使用统计留 180 天、
 试用记录 90 天，到期自动删除；
 ④ 2.3 以前说我们存了一个由 DeviceCheck 派生的设备指纹 —— 自 2026 年 8 月起就没存了，那一行是旧的，这一版改成实际做法；
 ⑤ 关掉了服务器的调用日志：它会把 IP 存几天，和「不记录 IP」那句话对不上。</p>
@@ -354,10 +311,7 @@ App 发给我们后台的请求会先到我们在阿里云杭州的一台转发�
 写明下载请求里不带你是谁、我们不记下载日志、讲解音频不进 iCloud 备份；
 第 2.5 节的事件从 18 个变成 19 个（多了「放了一段讲解」）；定位的用途多了一条「到了圣地附近提示」。</p>
 
-<p class="meta">2026-09-20 这一版的改动：加了 2.5 —— <strong>自 1.3 起，
-App 会记录「你用了哪个功能、结果如何」，不登录也记</strong>。逐条列出发什么、
-不发什么，以及为什么这一条没有开关。在这之前我们只在你花钱的那一刻才看得见你，
-于是「人在哪一步走掉了」这个问题根本答不出来。<strong>内容不发，用没用发。</strong></p>
+<p class="meta">2026-09-20 增加了 1.3 起的功能使用统计说明。</p>
 
 <p class="meta">2026-09-10 这一版的改动：加了 2.3b —— <strong>你申请退款时，
 我们默认会把「这批分你用掉了多少」告诉 Apple</strong>，逐条列出报什么、不报什么，
@@ -378,8 +332,9 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 
 <h2 id="hant">繁體中文</h2>
 <p><strong>1.8 起的 AI 與驗證功能</strong>　文字 AI 首次使用前會請你同意將相關資料傳給中國大陸的火山引擎方舟，可在「我的」的隱私政策中撤回。每張照片分別確認。你仍可離線規劃行程。</p>
-<p>中國大陸商店及當地時區的請求優先經杭州轉發，必要時直接連線。手動驗證 App 也會連到杭州。Apple App Attest 的驗證公鑰、識別碼、簽章計數和最後使用時間會在 90 天無活動後清除，核驗時不保存請求內容。杭州服務存取紀錄包含時間、IP、路徑、狀態、大小和耗時，約保留 6 個月。</p>
-<p>若中國大陸商店開放選用 +86 登入，手機號與驗證碼會由杭州服務及阿里雲核驗。境外帳號服務用帶密鑰的摘要連結帳號，註銷時解除關聯。防濫發使用號碼、安裝識別碼和 IP 的摘要，以 24 小時計算。</p>
+<p>使用中國大陸服務時，一般請求會先到阿里雲提供的境內伺服器，再由我們部署在 Cloudflare 的後端處理。部分資料會在境外處理。 當 App Store 地區和裝置時區都在中國大陸時，優先使用境內伺服器。連線失敗時，部分請求可能直接連到後端。其他地區通常直接連線。帳號和積分資料儲存在愛爾蘭。 境內伺服器的存取紀錄保留約 6 個月，包括時間、IP 位址、請求路徑、結果、傳輸量和耗時。紀錄不含請求內容、登入憑證或裝置編號。</p>
+<p>使用中國大陸服務時，旅行達人會透過 Apple 的安全驗證辨識異常請求。驗證自動進行，無需操作，也不消耗積分。 阿里雲提供中國大陸的雲端伺服器。旅行達人在這些伺服器上核對 Apple 的驗證資訊，保存這次安裝的驗證公鑰、識別碼、簽章計數和最近使用時間。連續 90 天未使用後，這些資訊會在下次清理時刪除。 1.8 和 1.8.1 亦可手動驗證。</p>
+<p>若中國大陸商店開放選用 +86 登入，手機號與驗證碼會由旅行達人和阿里雲在中國大陸核驗。境外帳號服務用帶密鑰的摘要連結帳號，註銷時解除關聯。防濫發使用號碼、安裝識別碼和 IP 的摘要，以 24 小時計算。</p>
 <p>你在這個 App 裡做的絕大多數事情，<strong>資料不出你的裝置</strong>：行程、清單、帳目、
 照片、機位和筆記全部只寫在你自己的裝置上。</p>
 <p>出裝置的有這些：由系統發起、直連 Apple 的<strong>地圖與天氣</strong>（需要座標才能回答，
@@ -393,7 +348,7 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 <p>你有帳號之後，伺服器上有：Apple 給的帳號識別、購買記錄、積分帳本、一個兩位國碼。
 「這台裝置領過註冊贈送沒有」<strong>由 Apple 記著，不在我們這裡</strong>：App 產生一個一次性的 DeviceCheck 憑證，
 經我們的伺服器交給 Apple，Apple 替我們記一個是或否 —— <strong>我們拿不到裝置編號，也不存這個憑證</strong>。
-<strong>Cloudflare 後端不記錄 IP，杭州服務的存取紀錄另見本節開頭</strong>（伺服器跑在 Cloudflare 上，傳輸時它會看到 IP，我們沒有開啟會存下 IP 的日誌）。
+<strong>Cloudflare 後端不記錄 IP，中國大陸服務的存取紀錄另見本節開頭</strong>（伺服器跑在 Cloudflare 上，傳輸時它會看到 IP，我們沒有開啟會存下 IP 的日誌）。
 我們看不到你的卡號與帳單地址。</p>
 <p><strong>你填的車費是公開的</strong> —— 只有金額、哪一段、IC 或單程票，沒有你的身份。</p>
 <p>App 內可註銷帳號：帳號識別被抹除、工作階段失效、<strong>剩餘積分作廢</strong>。
@@ -413,19 +368,12 @@ App 会记录「你用了哪个功能、结果如何」，不登录也记</stron
 隨時可關：「我的」→ 帳號 →「退款時告訴 Apple 我用了多少」，
 關掉後我們一句都不答。2026-09-10 之前就有的帳號<strong>預設是關的</strong>。</p>
 
-<p><strong>自 1.3 起</strong>，App 會記錄<strong>「你用了哪個功能、結果如何」</strong>：
-事件名（共 19 個，寫死在程式裡）、幾個列舉型標記（哪個功能、成功或失敗、花了幾毫秒、
-在哪一頁報了什麼錯）、一個裝一次就產生的隨機安裝識別碼（<strong>不是廣告識別碼</strong>，
-解除安裝即失效）、App 版本與兩位國碼。<strong>不會</strong>送出你打的字、你問 AI 的話、
-AI 的回答、你的行程內容、照片、IP 或姓名。技術上這些標記只允許字母、數字與
-<code>. _ : -</code>，最長 32 位，中文與空白在結構上就無法通過。
-<strong>未登入也會送</strong> &mdash; 我們想知道人是在哪一步離開的，而那幾乎都發生在登入之前。
-這些記錄<strong>留 180 天</strong>。這一條沒有開關。</p>
+<p><strong>自 1.8.2 起，分享使用統計預設關閉。</strong>可在「我的 → 資料與隱私 → 隱私政策」隨時開啟或關閉。開啟後即使未登入也會統計，協助改善功能和排查錯誤。統計包含使用的功能、頁面與景點、操作時間、結果、耗時、錯誤類型、隨機安裝及工作階段識別碼、App 版本與地區。不含文字內容、AI 對話、行程內容、照片或筆記，統計請求不帶登入憑證。關閉會清除尚未傳送的紀錄，再次開啟會使用新的隨機識別碼。已送達的紀錄保留 180 天。1.3 至 1.8.1 會自動統計，登入時可連結帳號，升級後不會補送舊資料。</p>
 
 <p><strong>自 1.6 起</strong>，聖地的語音講解從 <code>audio.linkos.cc</code> 下載到裝置上：
 下載請求裡<strong>沒有帳號、沒有安裝識別碼</strong>；存放與分發用的是 Cloudflare，傳輸時會看到你的 IP，
 但<strong>我們沒有開啟存取紀錄，不記錄誰下載了哪一段</strong>。講解音訊不進 iCloud 備份。
-你播放了哪一處的講解，會以一個事件（<code>narration_play</code>，只帶聖地編號與語言）進入上面那份使用統計。</p>
+播放紀錄適用上述統計設定。自 1.8.2 起，只有開啟使用統計才傳送景點編號和講解語言。</p>
 
 <p><strong>自 1.6.1 起</strong>，沒登入也能讓 AI 在首頁幫你排行程，<strong>每台裝置 3 次</strong>（AI 反問你的那幾輪不算），
 送出去的內容和上面一樣。為了「每台裝置 3 次」：App 第一次用時產生一個<strong>隨機的試用編號</strong>，存在這台裝置的鑰匙圈裡；
@@ -439,8 +387,9 @@ App 還會把一個一次性的 DeviceCheck 憑證經我們的伺服器交給 Ap
 
 <h2 id="en">English</h2>
 <p><strong>From 1.8</strong> we ask before sending text to Volcengine Ark in mainland China. You can withdraw consent under Me → Privacy Policy. Each photo needs separate confirmation. Offline planning remains available.</p>
-<p>When both your App Store region and time zone are in mainland China, requests use a Hangzhou relay with direct fallback. Manually verifying the app also contacts Hangzhou. To prevent abuse, the server checks Apple App Attest proofs and request signatures. It retains the installation’s public key, key ID, counter and last use until cleanup after 90 days of inactivity. The verifier does not retain the request body. Hangzhou services keep access logs with time, IP address, path, status, size and duration for about six months.</p>
-<p>If optional +86 sign-in is enabled in the mainland China store, the Hangzhou service and Alibaba Cloud verify your phone number and code. The overseas account service links a keyed digest to your account until account deletion. SMS rate limits use keyed digests of the number, installation ID and IP address over a 24-hour period.</p>
+<p>When you use services in mainland China, most requests go first to local servers provided by Alibaba Cloud and then to our backend on Cloudflare. Some data is processed outside mainland China. When your App Store region and device time zone are both in mainland China, we try local servers first. Some requests may connect directly to our backend if that fails. Other regions normally connect directly. Account and credit data is stored in Ireland. Local server access logs are kept for about six months. They include time, IP address, request path, result, transfer size and duration. They exclude request bodies, sign-in credentials and device IDs.</p>
+<p>When you use services in mainland China, Tabito uses Apple’s security checks to help detect unusual requests. Checks are automatic and use no credits. Alibaba Cloud provides the servers in mainland China. Tabito uses them to verify Apple’s proof and stores the public key, key ID, signature counter and last use time for this installation. These are deleted at the next cleanup after 90 days of inactivity. Versions 1.8 and 1.8.1 also offer manual verification.</p>
+<p>If optional +86 sign-in is enabled in the mainland China store, Tabito and Alibaba Cloud in mainland China verify your phone number and code. The overseas account service links a keyed digest to your account until account deletion. SMS rate limits use keyed digests of the number, installation ID and IP address over a 24-hour period.</p>
 <p>Almost everything you do in this app <strong>stays on your device</strong>: itineraries, lists,
 expenses, photos, camera spots and notes are written only to your own device.</p>
 <p>What leaves it: <strong>Apple Maps and Apple Weather</strong>, system-initiated and going straight
@@ -462,7 +411,7 @@ no account needed.</p>
 real name or email), purchase records, the credit ledger, and a two-letter country code. Whether a device
 has already claimed the sign-up bonus is <strong>kept by Apple, not us</strong>: the app creates a one-time
 DeviceCheck token that our server passes to Apple, and Apple stores a yes/no for us — <strong>we never receive a
-device identifier and do not store the token</strong>. <strong>Our Cloudflare backend does not log your IP address. The Hangzhou access log is described above.</strong> Cloudflare sees IP addresses in transit. We never see your card or billing address.</p>
+device identifier and do not store the token</strong>. <strong>Our Cloudflare backend does not log your IP address. The mainland China access log is described above.</strong> Cloudflare sees IP addresses in transit. We never see your card or billing address.</p>
 <p><strong>Fares you submit are public</strong> — an amount, a leg, and IC-or-ticket. Nothing that
 points to you.</p>
 <p>You can delete your account in the app: the account identifier is erased, sessions are revoked and
@@ -491,23 +440,13 @@ to get the refund approved faster. You can turn it off at any time under
 Me → Account → "Share my usage with Apple for refunds"; then we say nothing at all.
 Accounts that existed before 2026-09-10 are <strong>off by default</strong>.</p>
 
-<p><strong>From 1.3</strong> the app records <strong>which feature you used and how it went</strong>:
-an event name (19 in total, hard-coded), a few enum-style tags (which action, success or failure,
-how many milliseconds, which screen showed which error), a random install identifier created once
-per install (<strong>not an advertising identifier</strong>; it dies on uninstall), the app version
-and a two-letter country code. It does <strong>not</strong> send what you typed, what you asked the
-AI, the AI's answer, your itinerary, your photos, your IP or your name. Technically those tags may
-contain only letters, digits and <code>. _ : -</code>, up to 32 characters &mdash; Chinese, spaces
-and punctuation structurally cannot get through. <strong>It is sent even when you are not signed
-in</strong>: we want to know where people drop off, and that almost always happens before sign-in.
-These records are <strong>kept for 180 days</strong>. There is no switch for this.</p>
+<p><strong>Starting in 1.8.2, usage statistics are off by default.</strong> You can change this in Me → Data &amp; Privacy → Privacy Policy. When enabled, we collect statistics even when signed out to improve features and diagnose errors. These include features, screens and places viewed, action times, results, durations, error types, random installation and session IDs, app version and region. They exclude your text, AI conversations, itinerary details, photos and notes. Statistics requests do not include sign-in credentials. Turning this off clears unsent records. Turning it on again creates a new random ID. Records already received are kept for 180 days. Versions 1.3 through 1.8.1 collect statistics automatically and may associate them with a signed-in account. Upgrading discards unsent statistics from older versions.</p>
 
 <p><strong>From 1.6</strong> the audio guides for each spot are downloaded from <code>audio.linkos.cc</code>.
 The download request carries <strong>no account and no install identifier</strong>. The files are stored and
 served by Cloudflare, which, like any website, sees your IP address in transit; <strong>we have no access
 logging turned on and do not record who downloaded what</strong>. Audio guides are excluded from your iCloud
-backup. Playing a guide is recorded as one of the events above (<code>narration_play</code>, with only the
-spot ID and language).</p>
+backup. Playback follows the usage statistics setting. In 1.8.2 and later, we only record the spot ID and guide language if you enable statistics.</p>
 
 <p><strong>From 1.6.1</strong>, without signing in you can let the AI plan from the home screen
 <strong>3 times per device</strong> (the AI's follow-up questions don't count); what is sent is the same as above.
@@ -525,8 +464,9 @@ is deleted automatically every day.</p>
 
 <h2 id="ja">日本語</h2>
 <p><strong>1.8 以降</strong>、中国本土の Volcengine Ark にテキストを送る前に同意を求めます。マイページのプライバシーポリシーで撤回できます。画像は毎回確認します。端末での旅程作成は引き続き利用できます。</p>
-<p>ストアと時間帯がともに中国本土の場合、原則として杭州を経由し、接続できないときは直接通信します。手動検証でも杭州に接続します。Apple App Attest の公開鍵、鍵 ID、署名カウンターと最終利用時刻は 90 日間利用がないと削除されます。検証時に本文は保存しません。杭州では日時、IP、パス、応答状況、サイズ、所要時間のログを約 6 か月保存します。</p>
-<p>中国本土のストアで任意の +86 ログインを提供する場合、杭州と Alibaba Cloud が番号とコードを確認します。国外のアカウントサービスでは鍵付きハッシュを退会まで紐付けます。不正送信防止には番号、インストール ID、IP の鍵付きハッシュを 24 時間単位で使用します。</p>
+<p>中国本土向けのサービスでは、通常のリクエストはまずAlibaba Cloudが提供する中国本土のサーバーに届き、次にCloudflare上の当社のシステムで処理されます。一部のデータは中国本土以外で処理されます。 App Storeの地域と端末の時間帯がともに中国本土の場合、中国本土のサーバーを優先します。接続できない場合、一部のリクエストは当社のシステムに直接接続します。他の地域では通常は直接接続します。アカウントとポイントのデータはアイルランドで保管します。 中国本土のサーバーは日時、IPアドレス、リクエストのパス、結果、通信量、所要時間を約6か月間記録します。本文、ログイン情報、端末の識別子は含みません。</p>
+<p>中国本土向けのサービスでは、不審なリクエストを見分けるため、Appleのセキュリティ検証を利用します。自動で行われ、操作は不要です。ポイントは消費しません。 中国本土のサーバーはAlibaba Cloudが提供します。TabitoはそこでAppleの証明を確認し、このアプリのインストールに紐づく公開鍵、鍵の識別子、署名カウンタ、最終利用日時を保存します。90日間利用がない場合、次回の整理時に削除します。 1.8 と 1.8.1 では手動でも検証できます。</p>
+<p>中国本土のストアで任意の +86 ログインを提供する場合、Tabito と Alibaba Cloud が中国本土で番号とコードを確認します。国外のアカウントサービスでは鍵付きハッシュを退会まで紐付けます。不正送信防止には番号、インストール ID、IP の鍵付きハッシュを 24 時間単位で使用します。</p>
 <p>このアプリで行うことのほとんどは、<strong>データが端末から出ません</strong>。
 旅程・リスト・家計簿・写真・撮影ポイント・メモはすべてお使いの端末にのみ保存されます。</p>
 <p>端末を出るのは次のものです：システムが発行し Apple に直接つながる
@@ -545,7 +485,7 @@ is deleted automatically every day.</p>
 （<strong>氏名やメールアドレスは受け取っていません</strong>）、購入履歴、ポイント台帳、2 文字の国コード。
 端末が登録特典を受け取ったかどうかは<strong>当社ではなく Apple が記録しています</strong>：アプリが一度きりの DeviceCheck トークンを作り、
 当社サーバー経由で Apple に渡すと、Apple が「はい／いいえ」を記録します。<strong>当社は端末の識別子を受け取らず、トークンも保存しません</strong>。
-<strong>Cloudflare 側では IP アドレスを記録しません。杭州での記録については本節の冒頭をご覧ください</strong>（サーバーは Cloudflare 上にあり、通信の途中で IP は見えますが、IP を保存するログは有効にしていません）。
+<strong>Cloudflare 側では IP アドレスを記録しません。中国本土のサーバーでの記録については本節の冒頭をご覧ください</strong>（サーバーは Cloudflare 上にあり、通信の途中で IP は見えますが、IP を保存するログは有効にしていません）。
 カード番号や請求先住所を当社が見ることはありません。</p>
 <p><strong>入力いただいた運賃は公開されます</strong> —— 金額・区間・IC か切符か、それだけです。</p>
 <p>アプリ内でアカウントを削除できます：識別子は消去され、セッションは失効し、
@@ -569,22 +509,13 @@ Apple から返金を受けると、使った分の費用は当社がすでに�
 いつでもオフにでき、オフにすると当社は一切回答しません。
 2026-09-10 より前からあるアカウントは<strong>既定でオフ</strong>です。</p>
 
-<p><strong>1.3 以降</strong>、アプリは<strong>「どの機能を使い、結果はどうだったか」</strong>を
-記録します。送るのはイベント名（全 19 種、コードに固定）、いくつかの列挙値（どの機能か、
-成功か失敗か、何ミリ秒か、どの画面でどんなエラーが出たか）、インストールごとに一度だけ
-生成されるランダムな識別子（<strong>広告識別子ではありません</strong>。アンインストールで
-消えます）、アプリのバージョン、2 文字の国コードだけです。入力した文章、AI への質問、
-AI の回答、旅程、写真、IP、氏名は<strong>送りません</strong>。技術的にもこれらの値は
-英数字と <code>. _ : -</code> のみ・最大 32 文字に制限されており、日本語や空白は構造上
-通りません。<strong>ログインしていなくても送ります</strong> &mdash; 離脱がどこで起きるかを
-知りたいからで、それはほぼログイン前に起きます。記録は <strong>180 日間</strong>保存します。この項目にオフの設定はありません。</p>
+<p><strong>1.8.2 から利用統計の共有は初期設定でオフです。</strong>「マイページ → データとプライバシー → プライバシーポリシー」で変更できます。オンの場合は未ログイン時も、改善や不具合調査のため、利用した機能、画面、スポット、操作日時、結果、所要時間、エラーの種類、ランダムなインストールIDとセッションID、アプリのバージョン、地域を記録します。テキスト、AIとの会話、旅程の内容、写真、メモ、ログイン情報は含みません。オフにすると未送信分を消去し、再度オンにすると新しい識別子を作成します。受信済みの記録は180日間保管します。1.3 から 1.8.1 までは自動で集計され、ログイン時にはアカウントと関連付けられる場合があります。更新時に旧版の未送信分は破棄します。</p>
 
 <p><strong>1.6 以降</strong>、聖地の音声ガイドは <code>audio.linkos.cc</code> から端末にダウンロードします。
 ダウンロードのリクエストには<strong>アカウントもインストール識別子も含みません</strong>。保存と配信には
 Cloudflare を使っており、一般のウェブサイトと同じく通信中に IP アドレスが見えますが、
 <strong>当社はアクセスログを有効にしておらず、誰がどのガイドを取得したかは記録しません</strong>。
-音声ガイドは iCloud バックアップの対象外です。ガイドを再生したことは、上記のイベントの一つ
-（<code>narration_play</code>、聖地 ID と言語のみ）として記録されます。</p>
+音声ガイドは iCloud バックアップの対象外です。1.8.2 から、再生時にスポットIDと言語を記録するのは利用統計がオンの場合のみです。</p>
 
 <p><strong>1.6.1 以降</strong>、サインインしなくてもホーム画面から AI に旅程を作ってもらえます（<strong>1 台につき 3 回</strong>、
 AI からの聞き返しは数えません）。送る内容は上と同じです。1 台に限るため、アプリは初回に<strong>ランダムな試用 ID</strong> を作り、
@@ -599,8 +530,9 @@ AI からの聞き返しは数えません）。送る内容は上と同じで�
 
 <h2 id="ko">한국어</h2>
 <p><strong>1.8부터</strong> 중국 본토의 Volcengine Ark에 텍스트를 보내기 전에 동의를 받습니다. 내 정보의 개인정보 처리방침에서 철회할 수 있습니다. 사진은 건별로 확인합니다. 기기 내 일정 계획은 계속 이용할 수 있습니다.</p>
-<p>스토어와 시간대가 모두 중국 본토이면 항저우를 경유하고 필요 시 직접 연결합니다. 수동 앱 확인도 항저우에 연결합니다. Apple App Attest 공개 키, 키 ID, 서명 카운터, 마지막 사용 시각은 90일간 사용하지 않으면 삭제합니다. 검증 시 본문을 저장하지 않습니다. 항저우는 접속 시간, IP, 경로, 상태, 크기, 소요 시간을 약 6개월간 보관합니다.</p>
-<p>중국 본토 스토어에 선택적 +86 로그인이 열리면 항저우와 Alibaba Cloud에서 번호와 코드를 확인합니다. 해외 계정 서비스는 키 기반 해시를 계정 삭제 시까지 연결합니다. 발송 제한에 번호, 설치 ID, IP의 키 기반 해시를 24시간 단위로 사용합니다.</p>
+<p>중국 본토 서비스 이용 시 일반 요청은 Alibaba Cloud가 제공하는 중국 본토 서버를 거쳐 Cloudflare의 당사 백엔드에서 처리됩니다. 일부 데이터는 중국 본토 밖에서 처리됩니다. App Store 지역과 기기 시간대가 모두 중국 본토인 경우 중국 본토 서버에 먼저 연결합니다. 연결에 실패하면 일부 요청은 백엔드에 직접 연결될 수 있습니다. 다른 지역에서는 보통 직접 연결합니다. 계정 및 포인트 데이터는 아일랜드에 보관합니다. 중국 본토 서버의 접속 기록은 약 6개월간 보관합니다. 시각, IP 주소, 요청 경로, 결과, 전송량, 소요 시간이 포함되며 요청 본문, 로그인 인증 정보, 기기 식별자는 제외됩니다.</p>
+<p>중국 본토 서비스를 이용하면 Tabito가 Apple의 보안 검증으로 비정상적인 요청을 식별합니다. 자동으로 진행되며 포인트는 차감되지 않습니다. 중국 본토의 서버는 Alibaba Cloud가 제공합니다. Tabito는 이 서버에서 Apple의 증명을 확인하고 이번 설치의 검증용 공개 키, 키 식별자, 서명 횟수와 마지막 이용 시각을 저장합니다. 90일간 이용하지 않으면 다음 정리 시 삭제합니다. 1.8 및 1.8.1에서는 수동 확인도 가능합니다.</p>
+<p>중국 본토 스토어에 선택적 +86 로그인이 열리면 Tabito와 Alibaba Cloud가 중국 본토에서 번호와 코드를 확인합니다. 해외 계정 서비스는 키 기반 해시를 계정 삭제 시까지 연결합니다. 발송 제한에 번호, 설치 ID, IP의 키 기반 해시를 24시간 단위로 사용합니다.</p>
 <p>이 앱에서 하는 일의 대부분은 <strong>데이터가 기기를 벗어나지 않습니다</strong>.
 일정·목록·가계부·사진·촬영 포인트·메모는 모두 사용자의 기기에만 저장됩니다.</p>
 <p>기기를 벗어나는 것: 시스템이 실행하고 Apple에 직접 연결되는
@@ -619,7 +551,7 @@ AI からの聞き返しは数えません）。送る内容は上と同じで�
 (<strong>실명과 이메일은 받지 않습니다</strong>), 구매 기록, 크레딧 원장, 두 자리 국가 코드.
 기기가 가입 보너스를 받았는지는 <strong>저희가 아니라 Apple이 기록합니다</strong>: 앱이 한 번만 쓰는 DeviceCheck 토큰을 만들어
 저희 서버를 거쳐 Apple에 넘기면, Apple이 '예/아니요'를 기록합니다. <strong>저희는 기기 식별자를 받지 않고 토큰도 저장하지 않습니다.</strong>
-<strong>Cloudflare 백엔드는 IP 주소를 기록하지 않습니다. 항저우 접속 기록은 이 절의 첫 부분을 참조하세요.</strong>(서버는 Cloudflare에서 돌아가며 전송 중에는 IP가 보이지만, IP를 저장하는 로그는 켜 두지 않았습니다).
+<strong>Cloudflare 백엔드는 IP 주소를 기록하지 않습니다. 중국 본토 서버의 접속 기록은 이 절의 첫 부분을 참조하세요.</strong>(서버는 Cloudflare에서 돌아가며 전송 중에는 IP가 보이지만, IP를 저장하는 로그는 켜 두지 않았습니다).
 카드 번호나 청구지 주소는 저희가 볼 수 없습니다.</p>
 <p><strong>입력하신 교통비는 공개됩니다</strong> —— 금액, 구간, IC인지 승차권인지. 그뿐입니다.</p>
 <p>앱에서 계정을 삭제할 수 있습니다: 식별자는 지워지고 세션은 무효화되며
@@ -644,23 +576,13 @@ AI からの聞き返しは数えません）。送る内容は上と同じで�
 2026-09-10 이전부터 있던 계정은 <strong>기본적으로 꺼져 있습니다</strong>.</p>
 
 
-<p><strong>1.3부터</strong> 앱은 <strong>어떤 기능을 썼고 결과가 어땠는지</strong>를
-기록합니다. 보내는 것은 이벤트 이름(총 19개, 코드에 고정), 몇 개의 열거형 태그(어떤
-기능인지, 성공인지 실패인지, 몇 밀리초 걸렸는지, 어느 화면에서 어떤 오류가 났는지),
-설치할 때 한 번 만들어지는 임의의 설치 식별자(<strong>광고 식별자가 아니며</strong> 앱을
-지우면 사라집니다), 앱 버전, 두 자리 국가 코드뿐입니다. 입력한 글, AI에게 물어본 말,
-AI의 답변, 일정 내용, 사진, IP, 이름은 <strong>보내지 않습니다</strong>. 기술적으로도 이
-값들은 영문자·숫자와 <code>. _ : -</code>만, 최대 32자로 제한되어 있어 한글이나 공백은
-구조적으로 통과할 수 없습니다. <strong>로그인하지 않아도 보냅니다</strong> &mdash; 사람들이
-어느 단계에서 떠나는지 알고 싶은데, 그건 거의 로그인 전에 일어나기 때문입니다.
-기록은 <strong>180일 동안</strong> 보관합니다. 이 항목에는 끄는 설정이 없습니다.</p>
+<p><strong>1.8.2부터 사용 통계 공유는 기본적으로 꺼져 있습니다.</strong> 내 정보 → 데이터 및 개인정보 → 개인정보 처리방침에서 언제든 변경할 수 있습니다. 켜면 로그인 여부와 관계없이 기능 개선과 오류 분석을 위해 기능, 화면과 장소, 작업 시각, 결과, 소요 시간, 오류 유형, 임의의 설치 및 세션 ID, 앱 버전과 지역을 기록합니다. 입력한 글, AI 대화, 일정 내용, 사진, 메모와 로그인 인증 정보는 포함하지 않습니다. 끄면 미전송 기록이 삭제되고 다시 켜면 새 식별자가 생성됩니다. 전송된 기록은 180일간 보관합니다. 1.3부터 1.8.1까지는 자동 수집하며 로그인 시 계정과 연결할 수 있습니다. 업데이트할 때 이전 버전의 미전송 기록은 삭제합니다.</p>
 
 <p><strong>1.6부터</strong> 성지 음성 해설은 <code>audio.linkos.cc</code>에서 기기로 내려받습니다.
 다운로드 요청에는 <strong>계정도 설치 식별자도 들어 있지 않습니다</strong>. 파일 보관과 전송에는
 Cloudflare를 쓰며, 여느 웹사이트와 마찬가지로 전송 중에 IP 주소가 보이지만
 <strong>저희는 접근 로그를 켜 두지 않았고, 누가 어떤 해설을 내려받았는지 기록하지 않습니다</strong>.
-음성 해설은 iCloud 백업에 포함되지 않습니다. 해설을 재생한 것은 위 이벤트 중 하나
-(<code>narration_play</code>, 성지 ID와 언어만)로 기록됩니다.</p>
+음성 해설은 iCloud 백업에 포함되지 않습니다. 1.8.2부터 통계를 켠 경우에만 재생한 장소 ID와 언어를 기록합니다.</p>
 
 <p><strong>1.6.1부터</strong> 로그인하지 않아도 홈 화면에서 AI에게 일정을 짜 달라고 할 수 있습니다(<strong>기기당 3번</strong>,
 AI가 되묻는 횟수는 세지 않습니다). 보내는 내용은 위와 같습니다. 기기당 한 번으로 제한하기 위해 앱은 처음 쓸 때 <strong>임의의 체험 ID</strong>를 만들어
